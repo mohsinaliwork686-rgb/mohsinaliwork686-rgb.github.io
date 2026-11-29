@@ -165,6 +165,17 @@
     keys.forEach((k) => k.classList.remove("pop"))
     // showModal makes the rest of the page inert, keeps focus inside, and closes on Escape.
     dialog.showModal()
+    // A control can open a section at one of its parts, such as the contributions.
+    const part = trigger?.dataset.jumpTo && document.getElementById(trigger.dataset.jumpTo)
+    if (part && dialog.contains(part)) jumpTo(dialog, part, "auto")
+  }
+
+  /** Scrolls a section so the part's heading lands just below its sticky header, and focuses it. */
+  function jumpTo(dialog, heading, behavior) {
+    const head = dialog.querySelector(".dialog-head")
+    const top = heading.getBoundingClientRect().top - dialog.getBoundingClientRect().top + dialog.scrollTop
+    dialog.scrollTo({ top: top - head.offsetHeight - 8, behavior })
+    heading.focus({ preventScroll: true })
   }
 
   document.addEventListener("click", (event) => {
@@ -217,10 +228,7 @@
     const heading = link && document.getElementById(link.getAttribute("href").slice(1))
     if (!dialog || !heading) return
     event.preventDefault()
-    const head = dialog.querySelector(".dialog-head")
-    const top = heading.getBoundingClientRect().top - dialog.getBoundingClientRect().top + dialog.scrollTop
-    dialog.scrollTo({ top: top - head.offsetHeight - 8, behavior: reduceMotion.matches ? "auto" : "smooth" })
-    heading.focus({ preventScroll: true })
+    jumpTo(dialog, heading, reduceMotion.matches ? "auto" : "smooth")
   })
 
   // ---------------------------------------------------------------------- copy email

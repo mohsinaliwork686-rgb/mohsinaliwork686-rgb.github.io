@@ -4,8 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems on Azure and .NET, and open-source tools for LLM apps.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 20 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
+  <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
+  <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
+  <meta property="og:site_name" content="Mohsin Ali">
+  <meta property="og:title" content="Mohsin Ali, Software Engineer">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 20 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 20 fixes merged into open-source libraries.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
@@ -32,7 +45,12 @@
   <main id="main">
     <section class="intro container" id="top">
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
-      <p class="lede">Software engineer building backend systems on Azure and .NET, and open-source tools for LLM apps.</p>
+      <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
+      <ul class="proof" aria-label="In short">
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>20 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>11 projects</strong> built in public, with tests and CI</button></li>
+        <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
+      </ul>
     </section>
 
     <!--
@@ -145,34 +163,32 @@
       <h2 id="selected-title">Selected work</h2>
       <ul class="projects">
         <li>
-          <figure class="shot"><img src="assets/work/rotadesk.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="rotadesk: a manager&#x27;s week at Northside Café, with each day&#x27;s shifts, a warning on a shift outside someone&#x27;s availability, an open shift, and everyone&#x27;s hours against their limit"></figure>
+          <figure class="shot clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/work/grounded-still.jpg"><img src="assets/work/grounded-clip.webp" width="1000" height="625" loading="lazy" decoding="async" alt="grounded refusing &quot;Do you match online prices?&quot; because no passage scores above its 0.55 line, then answering &quot;Can I return a bike I&#x27;ve already ridden?&quot; with every sentence marked Supported, and a citation&#x27;s popover showing the passage it came from"></picture></figure>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/grounded" target="_blank" rel="noopener">grounded</a>
+          <p class="result">On 47 labelled questions, none of the 19 its documents don&#x27;t cover got an answer, and 2 of the 28 they do cover were refused.</p>
+          <p>Answers from your own documents: every sentence cites its passage, a second model checks the passage really says it, and it refuses instead of guessing.</p>
+          <span class="tags">Python · pgvector · Claude · Next.js · <a href="https://github.com/mohsinaliwork686-rgb/grounded#what-the-measurements-found" target="_blank" rel="noopener">see the results</a> · <a href="https://github.com/mohsinaliwork686-rgb/grounded#try-it" target="_blank" rel="noopener">run it yourself</a></span>
+        </li>
+        <li>
+          <figure class="shot clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/work/redflag-still.jpg"><img src="assets/work/redflag-clip.webp" width="1000" height="625" loading="lazy" decoding="async" alt="redflag&#x27;s review page: filtering to escalated tickets, opening ticket 4186, effort 5 of 5 because it was reopened, passed between 3 agents and switched channel twice, then a reviewer correcting its topic to orders, shown beside what redflag said"></picture></figure>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/redflag" target="_blank" rel="noopener">redflag</a>
+          <p class="result">Catches 23 of 27 high-effort support tickets with 1 needless alert, at a line measured on 100 labelled tickets.</p>
+          <p>Spots the tickets about to go wrong from their whole history, and escalates them to Zendesk and Slack before the customer gives up.</p>
+          <span class="tags">Python · FastAPI · Claude · Zendesk · <a href="https://github.com/mohsinaliwork686-rgb/redflag#what-the-measurements-found" target="_blank" rel="noopener">see the results</a> · <a href="https://github.com/mohsinaliwork686-rgb/redflag#try-it" target="_blank" rel="noopener">run it yourself</a></span>
+        </li>
+        <li>
+          <figure class="shot clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/work/rotadesk-still.jpg"><img src="assets/work/rotadesk-clip.webp" width="1000" height="625" loading="lazy" decoding="async" alt="The live rotadesk demo: a one-click sign-in as a café manager opens the week, with a warning on a shift outside someone&#x27;s availability, an open shift, everyone&#x27;s hours against their limit, then next week&#x27;s draft that only managers see"></picture></figure>
           <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/rotadesk" target="_blank" rel="noopener">rotadesk</a>
+          <p class="result">Of 10 simultaneous approvals of one swap, exactly one wins and the rest get a 409, and every endpoint is tested as a user of the other business.</p>
           <p>Staff scheduling for small businesses, one app for many of them, with each business&#x27;s data kept apart.</p>
           <span class="tags">C# · ASP.NET Core · PostgreSQL · React · <a href="https://rotadesk.onrender.com" target="_blank" rel="noopener">try it live</a> · <a href="https://github.com/mohsinaliwork686-rgb/rotadesk#try-it" target="_blank" rel="noopener">run it yourself</a></span>
         </li>
         <li>
-          <figure class="console" aria-label="Real output from llm-router&#x27;s demo"><pre><span class="prompt">$ docker compose run --rm demo</span>
-1. Fallback: ask the "resilient" policy for an answer
-   x-router-model       budget
-   x-router-attempts    4
-2. The cap: ten expensive requests at the same moment
-   answered     3
-   refused      7  (HTTP 429, before reaching the model)</pre></figure>
-          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/llm-router" target="_blank" rel="noopener">llm-router</a>
-          <p>One endpoint for many language models, with a spending cap that holds under concurrent load.</p>
-          <span class="tags">Python · FastAPI · Redis · <a href="https://github.com/mohsinaliwork686-rgb/llm-router#try-it-in-a-minute-with-no-api-keys" target="_blank" rel="noopener">run it yourself</a></span>
-        </li>
-        <li>
-          <figure class="shot"><img src="assets/work/evalboard.jpg" width="1120" height="461" loading="lazy" decoding="async" alt="evalboard comparing two runs: 5 cases regressed while the mean score rose from 0.710 to 0.740, with a bar chart of every case&#x27;s change"></figure>
-          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/evalboard" target="_blank" rel="noopener">evalboard</a>
-          <p>Compares two eval runs case by case, and shows exactly what got worse.</p>
-          <span class="tags">TypeScript · Next.js · <a href="https://mohsinaliwork686-rgb.github.io/evalboard/" target="_blank" rel="noopener">try it live</a> · <a href="https://github.com/mohsinaliwork686-rgb/evalboard#run-it" target="_blank" rel="noopener">run it yourself</a></span>
-        </li>
-        <li>
-          <figure class="shot"><img src="assets/work/semcache.png" width="1120" height="476" loading="lazy" decoding="async" alt="semcache&#x27;s benchmark for two embedding models: the share of questions answered right and wrong from the cache at each similarity threshold. Wrong answers remain even at 0.99"></figure>
-          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/semcache" target="_blank" rel="noopener">semcache</a>
-          <p>Caches model answers by meaning, with a benchmark that shows where it starts giving wrong answers.</p>
-          <span class="tags">Python · embeddings · Redis · <a href="https://github.com/mohsinaliwork686-rgb/semcache#try-it" target="_blank" rel="noopener">run it yourself</a></span>
+          <figure class="shot clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/work/hookline-still.jpg"><img src="assets/work/hookline-clip.webp" width="1000" height="625" loading="lazy" decoding="async" alt="hookline&#x27;s dashboard while its demo runs: a new event&#x27;s deliveries arriving, one delivered first time and one on its third attempt, dead letters refused with 410 or out of attempts, five 500 answers on one, and Send again putting it back in the queue"></picture></figure>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/hookline" target="_blank" rel="noopener">hookline</a>
+          <p class="result">I broke the delivery worker 16 ways on purpose, and each break fails the test meant for it. 45 tests run on real PostgreSQL and a real receiver.</p>
+          <p>Delivers webhooks reliably, even when the receiver is down: stored first, signed, retried with backoff, and set aside for a person after the last attempt.</p>
+          <span class="tags">C# · ASP.NET Core · PostgreSQL · <a href="https://github.com/mohsinaliwork686-rgb/hookline#try-it" target="_blank" rel="noopener">run it yourself</a></span>
         </li>
         <li>
           <figure class="console" aria-label="One of the merged changes in Swashbuckle.AspNetCore"><pre><span class="file">SwaggerGen/SchemaGenerator/SchemaGeneratorOptions.cs</span>
@@ -201,6 +217,58 @@
       <p class="selected-foot">
         <button type="button" class="more" data-open="work">All projects and contributions <span aria-hidden="true">&rarr;</span></button>
         <a class="more" href="assets/Mohsin-Ali-CV.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a>
+      </p>
+    </section>
+
+    <!--
+      A small interactive piece from grounded: its refusal line on the 47 labelled questions it
+      was measured on, with their real scores (assets/refusal-questions.json). assets/refusal-demo.js
+      draws it; without the script, the text and the link to the results still stand.
+    -->
+    <section class="container try" id="try" aria-labelledby="try-title" data-refusal="assets/refusal-questions.json">
+      <h2 id="try-title">Where should an AI refuse?</h2>
+      <p class="try-lede">My project <a href="https://github.com/mohsinaliwork686-rgb/grounded" target="_blank" rel="noopener">grounded</a> answers questions from your documents, and refuses before calling the model when the closest passage it finds scores below a line. Too low and it answers questions it can't; too high and it refuses ones it could. These are the 47 labelled questions I measured that line on, at their real scores. Drag the line.</p>
+
+      <div class="try-panel">
+        <div class="try-chart-wrap">
+          <div class="try-chart" data-refusal-chart></div>
+          <div class="try-tip" data-refusal-tip hidden></div>
+        </div>
+        <ul class="try-legend" aria-label="Key">
+          <li><span class="swatch covered" aria-hidden="true"></span>The documents answer it</li>
+          <li><span class="swatch not" aria-hidden="true"></span>They don't</li>
+          <li><span class="swatch hollow" aria-hidden="true"></span>Hollow: refused</li>
+          <li><span class="swatch measured" aria-hidden="true"></span>The measured line</li>
+        </ul>
+
+        <div class="try-controls">
+          <label for="refusal-line">Refuse below <output data-refusal-value for="refusal-line">0.55</output></label>
+          <input type="range" id="refusal-line" min="0.05" max="0.85" step="0.01" value="0.55">
+          <button type="button" class="more" data-refusal-reset hidden>Back to the measured 0.55</button>
+        </div>
+
+        <dl class="try-counts">
+          <div><dt>Answerable, but refused</dt><dd data-count="refused">2 of 28</dd></div>
+          <div><dt>Not covered, but answered</dt><dd data-count="through">0 of 19</dd></div>
+          <div><dt>Cost <span>(wrong answer 2, refusal 1)</span></dt><dd data-count="cost">2</dd></div>
+        </dl>
+        <p class="try-verdict" data-refusal-verdict aria-live="polite">At 0.55, the measured line: 2 questions the documents answer are refused, and nothing they don't cover gets an answer. A cost of 2, the lowest of any line.</p>
+        <p class="try-failed">The chart couldn't load here. The numbers above are the measured result.</p>
+
+        <details class="details try-table" data-refusal-table>
+          <summary>All 47 questions as a table</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Question</th><th scope="col">Covered?</th><th scope="col">Score</th><th scope="col">At this line</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <p class="try-foot">
+        <a class="more" href="https://github.com/mohsinaliwork686-rgb/grounded#what-the-measurements-found" target="_blank" rel="noopener">How the line was measured <span aria-hidden="true">&rarr;</span></a>
+        <a class="more" href="https://github.com/mohsinaliwork686-rgb/grounded/blob/main/eval/results/refusal.json" target="_blank" rel="noopener">The raw scores <span aria-hidden="true">&rarr;</span></a>
       </p>
     </section>
 
@@ -234,7 +302,7 @@
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
           <a href="#work-contributions" data-jump>Contributions <span>20 merged</span></a>
-          <a href="#work-projects" data-jump>My projects <span>10</span></a>
+          <a href="#work-projects" data-jump>My projects <span>11</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
       </header>
@@ -386,6 +454,23 @@
       <h3 id="work-projects" tabindex="-1">My projects</h3>
       <ul class="projects">
         <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/redflag" target="_blank" rel="noopener">redflag</a>
+          <p>Spots the support tickets that are about to go wrong from their whole history, and escalates them to the right people in Zendesk and Slack before the customer gives up.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="shot"><img src="assets/work/redflag.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="redflag&#x27;s backtest on 100 labelled tickets: high-effort tickets caught, missed and needless escalations at each line from 1 to 5, and the cost at each, lowest at line 4 with 23 caught, 4 missed and 1 needless"></figure>
+            <ul class="highlights">
+              <li>Counts the facts that show effort instead of guessing them: customer messages, reopens after &quot;solved&quot;, agents and groups, channel switches, repeated messages and hours waiting, each listing the comment ids it came from. With a key, Claude Haiku 5.5 reads the words beside the facts and answers in a fixed schema; without one, a facts-only rule written before any scoring does it.</li>
+              <li>The escalation line was measured on 100 labelled tickets by a rule fixed in advance: a missed high-effort ticket costs 3, a needless alert 1. Line 4 catches 23 of 27 with one needless alert. All four misses are urgent tickets with only one or two messages, which counting can&#x27;t see; reading those is the model&#x27;s job.</li>
+              <li>Starts in shadow mode. Live, it writes tags and a private note to Zendesk, never a public reply, then posts to the topic&#x27;s Slack channel, and if the write-back fails nothing is posted. Every decision goes to a log that a database trigger won&#x27;t let anyone rewrite. 328 tests, CI on Python 3.12 to 3.14.</li>
+              <li class="broke"><strong>What broke:</strong> The facts-only scores bunch at the ends: 60 of 98 tickets at 1 and 22 at 5. So moving the line from 4 to 5 changes just two tickets, and the results table shows that rather than hiding it.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · FastAPI · SQLite · Claude · Zendesk · Slack</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/redflag#what-the-measurements-found" target="_blank" rel="noopener">See the results <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/redflag#try-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
           <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/grounded" target="_blank" rel="noopener">grounded</a>
           <p>Answers questions from your own documents: every sentence cites the passage it came from, a local model checks that the passage really says it, and when the documents don&#x27;t cover the question, it says so instead of guessing.</p>
           <details class="details">
@@ -395,6 +480,7 @@
               <li>Each retrieved passage goes to Claude as its own document, so every part of the answer comes back with native citations to the passages it used, and nothing is parsed out of the prose. A small entailment model that runs on the CPU, <code>nli-deberta-v3-small</code>, then checks each sentence against the passages it cites, and the Next.js page marks it supported, not supported or uncited.</li>
               <li>It refuses before calling the model when the best passage scores below 0.55. Both thresholds were measured on labelled data written before any code: on 47 questions, none of the 19 unanswerable ones got through and 2 of the 28 answerable ones were refused, and the checker&#x27;s 0.70 judged 50 of 52 sentence and passage pairs correctly.</li>
               <li>With Claude at medium effort, every sentence was cited, and every sentence the checker flagged was true when I read it against the documents, so a flag means &quot;check this&quot;, not &quot;wrong&quot;. 83 API tests, the store against real PostgreSQL, and 17 web tests. <code>docker compose up</code> runs it, with or without an API key.</li>
+              <li class="broke"><strong>What broke:</strong> The checker&#x27;s first run flagged 12 of 26 true sentences, exact copies included, because a passage like &quot;Closed on bank holidays.&quot; doesn&#x27;t say what is closed. Giving each passage its headings cut that to 2.</li>
             </ul>
           </details>
           <span class="tags">Python · FastAPI · PostgreSQL · pgvector · Claude · Next.js</span>
@@ -411,6 +497,7 @@
               <li>Workers share PostgreSQL with <code>FOR UPDATE SKIP LOCKED</code> and a lease, so any number can run without two sending the same delivery at once, and a worker that dies mid-send just lets its lease run out. Each keeps up to ten requests in flight, so a receiver that hangs holds up only its own delivery.</li>
               <li>Every attempt is signed the Standard Webhooks way, checked against the reference library&#x27;s fixed example. A <code>410</code> disables the subscription, <code>Retry-After</code> is honoured up to a cap, and redirects aren&#x27;t followed. A Razor Pages dashboard shows each attempt and sends dead letters again.</li>
               <li>109 tests against real PostgreSQL and a real HTTP receiver, with a fake clock for the three-day retry schedule. I broke the worker 16 ways to check that the tests catch each break. <code>docker compose up</code> runs a receiver that fails, hangs and answers <code>410</code> on purpose.</li>
+              <li class="broke"><strong>What broke:</strong> In the first round of deliberate breaks, removing <code>SKIP LOCKED</code> went unnoticed, because the several-workers test only checked the outcome. A new test holds a row lock mid-claim, as another worker would, and requires the worker to skip that row.</li>
             </ul>
           </details>
           <span class="tags">C# · ASP.NET Core · EF Core · PostgreSQL · Docker</span>
@@ -426,6 +513,7 @@
               <li>Managers build and publish the week, staff set when they can work and swap shifts, and everyone affected gets an email. The rules, such as no overlapping shifts, weekly hours limits and a swap that needs the colleague and a manager, live in one domain layer, so no endpoint can skip them.</li>
               <li>Businesses share tables, kept apart four ways: an EF Core filter on every tenant-owned table, a guard on every write, a test that fails if a table has no filter, and a suite that calls every endpoint as the other business. When two managers approve the same swap at once, one wins and the other gets a clear conflict.</li>
               <li>Emails go through a transactional outbox, so a crash can&#x27;t lose one. 242 .NET tests run against real PostgreSQL in Testcontainers, plus 77 front end tests, in CI on Linux, Windows and macOS. The live demo runs on Render and Neon, with one-click sign-in.</li>
+              <li class="broke"><strong>What broke:</strong> The demo seed built its sample swaps from fixed days, so an app first started later in the week would have crashed and kept the live demo down until Monday. Tests on a Tuesday clock never saw it. Found before deploy; two tests now start it on a Thursday and a Sunday.</li>
             </ul>
           </details>
           <span class="tags">C# · ASP.NET Core · EF Core · PostgreSQL · React</span>
@@ -442,6 +530,7 @@
               <li>One decorator on an existing function. It checks the exact text first, never mixes answers between models or prompts, and if the cache fails the call still runs.</li>
               <li>Stores in memory or in Redis 8 vector sets, where the search runs inside Redis. Both pass the same test suite, and their scores agree to within 0.000001.</li>
               <li>Benchmarked on 250 labelled questions, written before any embedding code. "Orders over $35" and "under $35" score 0.995, so on one model every answer from the cache is wrong from a threshold of 0.96 up. Results are reported per kind of near-miss, so an average can't hide it.</li>
+              <li class="broke"><strong>What broke:</strong> A test I planned said a higher threshold never adds hits. That&#x27;s false for a cache that stores its misses: a hit becomes a miss, gets stored, and a later paraphrase hits it. The tests now check what must hold instead.</li>
             </ul>
           </details>
           <span class="tags">Python · embeddings · Redis</span>
@@ -458,6 +547,7 @@
               <li>Puts regressions first, then fixes, then every score that moved, with a chart and a tag filter that make a cluster of failures stand out where the average hides it.</li>
               <li>Reads the results file ragsweep writes. On ragsweep's real runs, doubling the chunk size broke two questions and fixed two others while the pass rate stayed at exactly 90.3%.</li>
               <li>Runs entirely in the browser, and a browser test proves a loaded file is never sent anywhere. A bad file gets every problem listed with its exact place. CI on three operating systems, with browser tests at desktop and phone sizes.</li>
+              <li class="broke"><strong>What broke:</strong> The validator hid a duplicate case id whenever that case had another problem, so fixing one error would have revealed a new one. Every problem is now listed at once, with a test.</li>
             </ul>
           </details>
           <span class="tags">TypeScript · Next.js · Recharts</span>
@@ -480,6 +570,7 @@ Deployment/shop-web
               <li>Filters out the noise that makes a raw diff useless: bookkeeping, values the API server filled in, and values written another way, such as 0.5 CPU and 500m.</li>
               <li>Names the tool behind each change (kubectl-edit, kubectl-set, kubectl scale), read from the cluster's own record of who set each field. With Helm 4, those are the fields that block the next upgrade.</li>
               <li>Tested on objects captured from a real cluster before and after drift. CI runs an end-to-end check on a real kind cluster, and the tests on Linux, macOS and Windows.</li>
+              <li class="broke"><strong>What broke:</strong> I assumed the next <code>helm upgrade</code> would wipe a manual fix. On a real cluster with Helm 4, it fails with conflicts naming the tool that made the change instead, and helmdrift shows those fields first.</li>
             </ul>
           </details>
           <span class="tags">Python · Kubernetes · Helm</span>
@@ -502,6 +593,7 @@ Deployment/shop-web
               <li>Speaks the OpenAI API, so an app adopts it by changing its base URL. Routes each request by policy and falls back when a provider fails: retries what can recover, skips a revoked key, and stops on a request every model would refuse.</li>
               <li>Reserves each call's worst-case cost before it starts, in one atomic step in Redis, so several routers share one cap. In the demo, ten simultaneous $0.30 requests against a $1 cap: three answered, seven refused before reaching a model.</li>
               <li>236 tests, including a deliberately racy store that the concurrency test is shown to catch. CI on Python 3.11 to 3.14 with a real Redis, on macOS and Windows, and the Docker demo itself.</li>
+              <li class="broke"><strong>What broke:</strong> Timezones didn&#x27;t resolve on Windows or in slim containers, not even the default UTC, because <code>zoneinfo</code> needs a database they don&#x27;t ship. It now depends on <code>tzdata</code> and checks the timezone like any other setting, so it&#x27;s a config error, not a crash.</li>
             </ul>
           </details>
           <span class="tags">Python · FastAPI · Redis</span>
@@ -517,6 +609,7 @@ Deployment/shop-web
               <li>Shows what fits in a model's window, what each part of the request costs, and exactly where an over-long request gets cut.</li>
               <li>Runs entirely in the browser. Token counts that are estimates are labelled as estimates, never passed off as exact.</li>
               <li>Any setup can be shared as a compressed link.</li>
+              <li class="broke"><strong>What broke:</strong> A 92-token layer out of 195,000 showed as 0.0%, as if it were empty. Any non-empty layer under 0.1% now shows &lt;0.1%.</li>
             </ul>
           </details>
           <span class="tags">TypeScript · Next.js</span>
@@ -537,8 +630,9 @@ bm25       fixed       256    0  0.68  0.92  0.94  1.00  0.84
 Best: dense / fixed / chunk 256 / overlap 0</pre></figure>
             <ul class="highlights">
               <li>Sweeps chunk size, overlap, embedding models and BM25 keyword search against a labelled question set, and ranks every combination.</li>
-              <li>On its example corpus, keyword search matched embeddings on four of five question types. Embeddings only pulled ahead when a question's wording did not match the document.</li>
+              <li>On its example corpus, keyword search came within 0.05 of embeddings, or beat them, on four of five question types. Embeddings only pulled clearly ahead when a question's wording did not match the document: 0.84 against 0.53.</li>
               <li>Shares work across the sweep, so 54 runs take 1m 41s the first time and 1.3s after that.</li>
+              <li class="broke"><strong>What broke:</strong> Ranking on recall@10 tied 42 of 54 configurations at 1.00, so the table quietly fell back to ranking on speed. It ranks on MRR now, with a test that saturated recall would hide the winner.</li>
             </ul>
           </details>
           <span class="tags">Python · embeddings · evaluation</span>
@@ -559,6 +653,7 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
               <li>Finds the bugs that only show up in production: a JSON example that breaks <code>.format()</code>, a variable the code never passes, an API key left in a prompt, user input pasted straight into instructions.</li>
               <li>Reads Python, YAML and Markdown, reports the exact line and column, and has an autofix that checks the text is still where it expects before changing anything.</li>
               <li>No runtime dependencies. Tested on Linux, macOS and Windows across three Python versions.</li>
+              <li class="broke"><strong>What broke:</strong> The README said <code>pip install promptlint</code>, but that name on PyPI belongs to a different project. It now installs from GitHub.</li>
             </ul>
           </details>
           <span class="tags">Python · static analysis</span>
@@ -725,6 +820,7 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
         <li><a href="https://github.com/mohsinaliwork686-rgb/rotadesk" target="_blank" rel="noopener">rotadesk</a> <span>staff scheduling for small businesses, in .NET, with a live demo</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/hookline" target="_blank" rel="noopener">hookline</a> <span>delivers webhooks reliably, in .NET, retried and signed</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/grounded" target="_blank" rel="noopener">grounded</a> <span>answers from your own documents, every sentence cited and checked</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/redflag" target="_blank" rel="noopener">redflag</a> <span>spots support tickets about to go wrong, at a measured line</span></li>
       </ul>
 
       <h3>Up next</h3>
@@ -801,5 +897,6 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
   </dialog>
 
   <script src="script.js" defer></script>
+  <script src="assets/refusal-demo.js" defer></script>
 </body>
 </html>

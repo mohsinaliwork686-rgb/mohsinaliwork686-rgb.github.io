@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- The link preview card (assets/og.jpg, 1200 x 630). Rebuild it with: node tools/og-image/build.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --page: #111113; --text: #f4f1ec; --text-2: #b9b4ad; --pink: #e4a5ca; --orange: #ec6426; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--page); }
+  body { position: relative; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .device { position: absolute; right: -250px; top: 50px; width: 880px; height: auto; }
+  .fade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--page) 38%, rgba(17,17,19,0.85) 52%, rgba(17,17,19,0) 72%); }
+  .copy { position: absolute; left: 72px; top: 74px; width: 640px; }
+  .mark { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 54px; }
+  .mark span { color: var(--orange); }
+  h1 { margin: 0 0 18px; font-size: 76px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; }
+  h1 em { font-style: normal; color: var(--pink); }
+  .lede { margin: 0 0 40px; font-size: 30px; line-height: 1.3; color: var(--text-2); max-width: 22ch; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 25px; }
+  li::before { content: "\2726"; color: var(--orange); margin-right: 14px; }
+</style>
+</head>
+<body>
+  <img class="device" src="../../assets/device-reference.png" alt="">
+  <div class="fade"></div>
+  <div class="copy">
+    <p class="mark">mohsin<span>.</span></p>
+    <h1>Mohsin <em>Ali</em></h1>
+    <p class="lede">Backend systems and AI apps, tested and measured.</p>
+    <ul>
+      <li>20 fixes merged into open-source libraries</li>
+      <li>Projects built in public, with tests and CI</li>
+      <li>C# · Python · TypeScript · Azure</li>
+    </ul>
+  </div>
+</body>
+</html>

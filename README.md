@@ -56,12 +56,24 @@ recorded in a comment in `index.html`.
 ## Structure
 
 ```
-index.html                 the page, the device, and the four sections
-styles.css                 layout, keycaps, motion
-script.js                  screen typing, the idle wave, the section dialogs
-assets/device-reference.*  the case photograph (PNG original, WebP for speed)
-tests/                     the verification suite
+index.html                    the page, the device, and the four sections
+styles.css                    layout, keycaps, motion
+script.js                     screen typing, the idle wave, the section dialogs
+assets/device-reference.*     the case photograph (PNG original, WebP for speed)
+assets/refusal-demo.js        "Where should an AI refuse?": grounded's refusal line, draggable
+assets/refusal-questions.json the 47 labelled questions and scores it draws, from grounded's eval
+assets/og.jpg                 the link preview card, built from tools/og-image/
+assets/work/                  card images, and each flagship project's clip and still
+tests/                        the verification suite
 ```
+
+The link preview is `tools/og-image/card.html` rendered to 1200 × 630. After changing the card
+(the fix count, say), rebuild it with `node tools/og-image/build.mjs`; a test keeps it under 300 KB,
+which WhatsApp needs.
+
+The refusal demo's data is copied from grounded's `eval/results/refusal.json` and
+`eval/questions.jsonl`. Tests check that it still gives the measured result: 2 of 28 refused,
+0 of 19 let through, at 0.55.
 
 ## Keeping it current
 
@@ -73,8 +85,12 @@ After each weekly project ships:
    terminal output (`.shot` with an image in `assets/work/`, or `.console`). Nothing decorative.
 2. **In progress** (`dialog#progress`): move the "Up next" project into "Shipped", and name
    the next one.
-3. **Selected work** (`section.selected`, on the page itself): swap a card in when the new
-   project, or a new merged contribution, is stronger than one already there. Keep it to four.
+3. **Selected work** (`section.selected`, on the page itself): four projects and two
+   contributions. Each project card leads with its result, numbers first (`p.result`), and plays a
+   short clip of it running (`NAME-clip.webp`, 1000 × 625, with `NAME-still.jpg` shown instead
+   when motion is reduced). The recorders are in `~/Documents/portfolio-clips/`. Swap a card in
+   when the new project, or a new merged contribution, is stronger than one already there.
+   Update the counts under the name too (`.proof`); a test checks they match the work section.
 4. **CV**: if the CV changed, run `~/Documents/cv/build-public.sh` and copy `cv-public.pdf`
    over `assets/Mohsin-Ali-CV.pdf`. That copy has no phone number; the CV source stays private.
 5. Run `npx playwright test`.

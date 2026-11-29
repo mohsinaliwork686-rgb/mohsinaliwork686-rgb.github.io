@@ -118,6 +118,19 @@ nav button:hover { color: var(--text); }
   text-wrap: balance; /* no single word stranded on the last line */
 }
 
+/* The strongest proof, one tap from the top: each opens the part of the work it names. */
+.proof {
+  list-style: none; margin: 22px auto 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+}
+.proof button, .proof a {
+  display: inline-block; cursor: pointer;
+  background: none; color: var(--text-2); font: inherit; font-size: 0.95rem; text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 7px 15px;
+}
+.proof strong { color: var(--text); font-weight: 600; }
+.proof button:hover, .proof a:hover { border-color: var(--pink); color: var(--text); }
+
 /* ---------------------------------------------------------------- device */
 
 .device {
@@ -343,6 +356,96 @@ nav button:hover { color: var(--text); }
 .dialog-body .shot, .dialog-body .console { margin: 10px 0 12px; }
 .dialog-body .console { aspect-ratio: auto; }
 
+/* A short clip of the project running, recorded at 16:10. With reduced motion, a still shows instead. */
+.shot.clip { aspect-ratio: 16 / 10; }
+.shot picture { display: contents; }
+
+/* The headline result, numbers first, right under the project's name. */
+.projects p.result { margin: 6px 0 4px; color: var(--text); font-weight: 600; font-size: 0.97rem; text-wrap: pretty; }
+.projects p.result + p { margin-top: 0; }
+
+/* ------------------------------------------------- try it: the refusal line */
+
+/* Two series, validated for the dark panel (OKLCH lightness band, chroma, colour-blind separation). */
+.try {
+  --covered: #338ced;
+  --not: #e76624;
+  max-width: 1120px; margin-top: clamp(40px, 6vw, 64px); scroll-margin-top: 16px;
+}
+.try h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; letter-spacing: -0.01em; }
+.try-lede { margin: 0 0 18px; max-width: 70ch; color: var(--text-2); text-wrap: pretty; }
+.try-lede a { color: var(--text); text-underline-offset: 3px; }
+.try-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px clamp(14px, 2.4vw, 24px) 16px; }
+
+.try-chart-wrap { position: relative; }
+.try-chart { min-height: 180px; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+.try-chart svg { display: block; overflow: visible; }
+.try-chart .grid { stroke: rgba(255, 255, 255, 0.06); }
+.try-chart .axis { stroke: rgba(255, 255, 255, 0.18); }
+.try-chart .tick { fill: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.try-chart .row-label { fill: var(--text-2); font-size: 13px; }
+.try-chart .refused-zone { fill: rgba(255, 255, 255, 0.035); }
+.try-chart .measured { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-linejoin: round; }
+.try-chart .line { stroke: var(--cream); stroke-width: 2; }
+.try-chart .line-label { fill: var(--cream); font-size: 12px; font-variant-numeric: tabular-nums; }
+/* Each dot keeps a 2px ring in the panel colour, so touching dots stay apart. */
+.try-chart .dot { stroke: var(--panel); stroke-width: 2; paint-order: stroke; }
+.try-chart .dot.covered { fill: var(--covered); }
+.try-chart .dot.not { fill: var(--not); }
+.try-chart .dot.is-refused { fill: var(--panel); stroke-width: 2; }
+.try-chart .dot.covered.is-refused { stroke: var(--covered); }
+.try-chart .dot.not.is-refused { stroke: var(--not); }
+
+.try-tip {
+  position: absolute; z-index: 2; max-width: min(320px, 100%); pointer-events: none;
+  background: #0b0b0c; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px;
+  padding: 8px 10px; font-size: 0.85rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.try-tip strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+.try-tip span { color: var(--text-2); }
+
+.try-legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--text-2); font-size: 0.85rem; }
+.try-legend li { display: flex; align-items: center; gap: 7px; }
+.swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.swatch.covered { background: var(--covered); }
+.swatch.not { background: var(--not); }
+.swatch.hollow { border: 2px solid var(--text-2); }
+.swatch.measured { width: 12px; height: 7px; border-radius: 0; background: none;
+  border-left: 1.5px solid var(--text-2); border-top: 1.5px solid var(--text-2); transform: rotate(45deg) translate(2px, 2px); }
+
+.try-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
+.try-controls label { color: var(--text); font-variant-numeric: tabular-nums; min-width: 9.5em; }
+.try-controls output { font-weight: 600; color: var(--cream); }
+.try-controls input[type="range"] { flex: 1 1 220px; accent-color: var(--cream); min-width: 0; }
+.try-controls .more { margin-top: 0; }
+
+.try-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+.try-counts > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.try-counts dt { color: var(--text-3); font-size: 0.82rem; }
+.try-counts dt span { white-space: nowrap; }
+.try-counts dd { margin: 2px 0 0; color: var(--text); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .try-counts { grid-template-columns: 1fr; } }
+
+.try-verdict { margin: 14px 0 6px; color: var(--text-2); text-wrap: pretty; min-height: 3.1em; }
+.try-failed { display: none; color: var(--text-3); font-size: 0.9rem; }
+.try.is-failed .try-failed { display: block; }
+.try.is-failed .try-chart-wrap, .try.is-failed .try-legend, .try.is-failed .try-controls,
+.try.is-failed .try-table, .try:not(.is-ready) .try-legend, .try:not(.is-ready) .try-controls,
+.try:not(.is-ready) .try-table { display: none; }
+.try:not(.is-ready) .try-chart { min-height: 0; }
+
+.try-table { margin-top: 8px; }
+.table-scroll { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+.try-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.try-table th, .try-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); color: var(--text-2); }
+.try-table th { position: sticky; top: 0; background: var(--panel); color: var(--text-3); font-weight: 500; }
+.try-table td:nth-child(3) { font-variant-numeric: tabular-nums; }
+.try-table tr.wrong td { color: var(--text); }
+.try-table tr.wrong td:last-child { color: var(--cream); font-weight: 600; }
+.try-foot { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.try-foot .more + .more { margin-left: 0; }
+.try [hidden] { display: none; }
+
 /* -------------------------------------------------------------- contact */
 
 .contact { background: var(--panel); margin-top: clamp(48px, 7vw, 80px); padding-block: clamp(56px, 9vw, 96px); }
@@ -445,6 +548,7 @@ a.project-name:hover { color: var(--pink); }
 .highlights { margin: 4px 0 10px; padding-left: 18px; list-style: disc; color: var(--text-2); font-size: 0.95rem; }
 .highlights li { margin-bottom: 6px; }
 .highlights li::marker { color: var(--orange); }
+.highlights li.broke strong { color: var(--text); font-weight: 600; }
 
 /* Each card stays short: the screenshot and the highlights open on request. */
 .details { margin: 0 0 10px; }

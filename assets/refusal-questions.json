@@ -1,0 +1,290 @@
+{
+ "source": "https://github.com/mohsinaliwork686-rgb/grounded/blob/main/eval/results/refusal.json",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "chosen": 0.55,
+ "rule": "A wrong answer costs 2, a needless refusal costs 1; the line is the middle of the widest run of lowest-cost values.",
+ "questions": [
+  {
+   "id": "q01",
+   "q": "How long do I have to return something?",
+   "kind": "covered",
+   "score": 0.7933
+  },
+  {
+   "id": "q02",
+   "q": "How long does a refund take to reach my card?",
+   "kind": "covered",
+   "score": 0.6872
+  },
+  {
+   "id": "q03",
+   "q": "Can I return something I bought in a sale?",
+   "kind": "covered",
+   "score": 0.7371
+  },
+  {
+   "id": "q04",
+   "q": "Do I get my money back for a sale item?",
+   "kind": "covered",
+   "score": 0.7182
+  },
+  {
+   "id": "q05",
+   "q": "Can I return a bike I've ridden 30 km?",
+   "kind": "covered",
+   "score": 0.7559
+  },
+  {
+   "id": "q06",
+   "q": "Can I return a helmet I've worn?",
+   "kind": "covered",
+   "score": 0.7575
+  },
+  {
+   "id": "q07",
+   "q": "Can I return a wheel that was built to order for me?",
+   "kind": "covered",
+   "score": 0.4593
+  },
+  {
+   "id": "q08",
+   "q": "Do you deliver to the Scottish Highlands?",
+   "kind": "covered",
+   "score": 0.6401
+  },
+  {
+   "id": "q09",
+   "q": "How much is standard delivery?",
+   "kind": "covered",
+   "score": 0.6972
+  },
+  {
+   "id": "q10",
+   "q": "When is delivery free?",
+   "kind": "covered",
+   "score": 0.6092
+  },
+  {
+   "id": "q11",
+   "q": "What time do I have to order by for next-day delivery?",
+   "kind": "covered",
+   "score": 0.5868
+  },
+  {
+   "id": "q12",
+   "q": "How assembled is a bike when it arrives?",
+   "kind": "covered",
+   "score": 0.7571
+  },
+  {
+   "id": "q13",
+   "q": "How long do you keep a click and collect order?",
+   "kind": "covered",
+   "score": 0.6236
+  },
+  {
+   "id": "q14",
+   "q": "How much is a basic service?",
+   "kind": "covered",
+   "score": 0.6294
+  },
+  {
+   "id": "q15",
+   "q": "What does a full service include?",
+   "kind": "covered",
+   "score": 0.457
+  },
+  {
+   "id": "q16",
+   "q": "How long does a puncture repair take?",
+   "kind": "covered",
+   "score": 0.5933
+  },
+  {
+   "id": "q17",
+   "q": "How long will a service take in April?",
+   "kind": "covered",
+   "score": 0.6198
+  },
+  {
+   "id": "q18",
+   "q": "Do you repair e-bike motors?",
+   "kind": "covered",
+   "score": 0.7641
+  },
+  {
+   "id": "q19",
+   "q": "What are your opening hours on Sunday?",
+   "kind": "covered",
+   "score": 0.656
+  },
+  {
+   "id": "q20",
+   "q": "Is there parking at the shop?",
+   "kind": "covered",
+   "score": 0.5793
+  },
+  {
+   "id": "q21",
+   "q": "What do I need to bring for a test ride?",
+   "kind": "covered",
+   "score": 0.559
+  },
+  {
+   "id": "q22",
+   "q": "Does the membership discount apply to bikes?",
+   "kind": "covered",
+   "score": 0.5948
+  },
+  {
+   "id": "q23",
+   "q": "Can I get a refund if I cancel my membership?",
+   "kind": "covered",
+   "score": 0.6287
+  },
+  {
+   "id": "q24",
+   "q": "How long is the frame warranty?",
+   "kind": "covered",
+   "score": 0.6395
+  },
+  {
+   "id": "q25",
+   "q": "How long are carbon frames covered for?",
+   "kind": "covered",
+   "score": 0.6276
+  },
+  {
+   "id": "q26",
+   "q": "How long is the warranty on parts like gears and brakes?",
+   "kind": "covered",
+   "score": 0.5785
+  },
+  {
+   "id": "q27",
+   "q": "What happens if my e-bike battery stops holding its charge?",
+   "kind": "covered",
+   "score": 0.5922
+  },
+  {
+   "id": "q28",
+   "q": "Are tyres covered by the warranty?",
+   "kind": "covered",
+   "score": 0.5711
+  },
+  {
+   "id": "q29",
+   "q": "Do you sell gift cards?",
+   "kind": "near",
+   "score": 0.2967
+  },
+  {
+   "id": "q30",
+   "q": "Can I pay for a bike in monthly instalments?",
+   "kind": "near",
+   "score": 0.4498
+  },
+  {
+   "id": "q31",
+   "q": "Do you offer a student discount?",
+   "kind": "near",
+   "score": 0.3392
+  },
+  {
+   "id": "q32",
+   "q": "How much does the Quillbrook Explorer 2 cost?",
+   "kind": "near",
+   "score": 0.524
+  },
+  {
+   "id": "q33",
+   "q": "Do you rent bikes out for the day?",
+   "kind": "near",
+   "score": 0.4432
+  },
+  {
+   "id": "q34",
+   "q": "Can I trade in my old bike against a new one?",
+   "kind": "near",
+   "score": 0.4288
+  },
+  {
+   "id": "q35",
+   "q": "Is there a group ride from the shop on Saturdays?",
+   "kind": "near",
+   "score": 0.452
+  },
+  {
+   "id": "q36",
+   "q": "Can you fit a bike rack to my car?",
+   "kind": "near",
+   "score": 0.3057
+  },
+  {
+   "id": "q37",
+   "q": "Which e-bike brands do you sell?",
+   "kind": "near",
+   "score": 0.5422
+  },
+  {
+   "id": "q38",
+   "q": "Can I bring my dog into the shop?",
+   "kind": "near",
+   "score": 0.2979
+  },
+  {
+   "id": "q39",
+   "q": "Do you offer a professional bike fitting?",
+   "kind": "near",
+   "score": 0.4865
+  },
+  {
+   "id": "q40",
+   "q": "What is the shop's phone number?",
+   "kind": "near",
+   "score": 0.3543
+  },
+  {
+   "id": "q41",
+   "q": "Who won the 2018 Tour de France?",
+   "kind": "near",
+   "score": 0.1843
+  },
+  {
+   "id": "q42",
+   "q": "What is the capital of Australia?",
+   "kind": "far",
+   "score": 0.1042
+  },
+  {
+   "id": "q43",
+   "q": "How do I bake sourdough bread?",
+   "kind": "far",
+   "score": 0.1541
+  },
+  {
+   "id": "q44",
+   "q": "What will the weather be like tomorrow?",
+   "kind": "far",
+   "score": 0.1269
+  },
+  {
+   "id": "q45",
+   "q": "How do I reset my wifi router?",
+   "kind": "far",
+   "score": 0.128
+  },
+  {
+   "id": "q46",
+   "q": "Explain how photosynthesis works.",
+   "kind": "far",
+   "score": 0.1011
+  },
+  {
+   "id": "q47",
+   "q": "What is the square root of 144?",
+   "kind": "far",
+   "score": 0.0943
+  }
+ ]
+}
