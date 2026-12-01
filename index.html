@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 20 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 23 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 20 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 23 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 20 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 23 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,8 +47,8 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>20 fixes</strong> merged into open-source libraries</button></li>
-        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>11 projects</strong> built in public, with tests and CI</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>23 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>13 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
     </section>
@@ -301,8 +301,8 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>20 merged</span></a>
-          <a href="#work-projects" data-jump>My projects <span>11</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>23 merged</span></a>
+          <a href="#work-projects" data-jump>My projects <span>13</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
       </header>
@@ -376,18 +376,35 @@
         </li>
         <li>
           <a class="project-name" href="https://github.com/umbraco/Umbraco-CMS/pull/24662" target="_blank" rel="noopener">Umbraco</a>
-          <p>Fixed two bugs in Umbraco, the open-source .NET content management system: creating a multilingual document through its Management API without any language variants failed with a 500 instead of a 400, and adding a composition to a content type could leave the types built on it with two properties of the same alias. Both merged the day after I opened them, for versions 17.10, 18.5 and 19.1.</p>
+          <p>Fixed three bugs in Umbraco, the open-source .NET content management system: a 500 instead of a 400 for a multilingual document created without any language variants, duplicate property aliases after adding a composition, and published content that answered culture lookups differently after a trip through the distributed cache. All three merged, for versions 17.10, 18.5 and 19.1.</p>
           <details class="details">
             <summary>Details</summary>
             <ul class="highlights">
               <li>Validation let a document or blueprint of a language-varying type through with no variants, then the save failed, so the API returned a server error. Creating one now gets the same 400 that a type without languages gets, and updates can still leave the variants out. I agreed the approach with the maintainers on the issue first and fixed it on the long-term support branch, which they merge into the newer versions.</li>
               <li>Tests for documents and blueprints that fail without the fix. The maintainer added a check for blank names and more tests on top, asked me to review them, then approved and merged it.</li>
               <li>Adding a composition to a content type checked the new properties against that type&#x27;s own, but not against the types built on it, so one of them could end up with two properties of the same alias. Those types are now checked too, and a clash stops the save with the same error as a clash on the type itself. A test that follows the steps in the issue fails without the fix, and 830 content, media and member type tests pass with it. Approved and merged the next day.</li>
+              <li>After a node came back from HybridCache&#x27;s distributed cache, its culture and property lookups became case-sensitive, so <code>IsPublished("en-us")</code> could depend on which server loaded it. The constructor now keeps both lookups case-insensitive without copying when they already are. The maintainer confirmed the analysis, added an integration test through the real cache pipeline, and merged it the same day.</li>
             </ul>
           </details>
           <span class="tags">C# · .NET · open source</span>
           <a class="more" href="https://github.com/umbraco/Umbraco-CMS/pull/24662" target="_blank" rel="noopener">See #24662 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/umbraco/Umbraco-CMS/pull/24768" target="_blank" rel="noopener">See #24768 <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/umbraco/Umbraco-CMS/pull/24842" target="_blank" rel="noopener">See #24842 <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <a class="project-name" href="https://github.com/redis-developer/langgraph-redis/pull/241" target="_blank" rel="noopener">langgraph-redis</a>
+          <p>Fixed two bugs in langgraph-redis, the Redis store and checkpointer for LangGraph agents: store lookups that broke on keys with quotes or edge whitespace, and one invalid key or namespace that could fail a whole batch partway through. Both merged.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <ul class="highlights">
+              <li>Store lookups built the RediSearch query from raw keys, so a quote or edge whitespace in a key made the query invalid. Keys are now escaped, and empty keys are left out of the shared query, so one bad key no longer breaks the other lookups in the batch.</li>
+              <li>Invalid keys and namespaces were only rejected when Redis failed on them, after earlier operations in the same batch had already run. A shared check now runs over every operation before any reaches Redis, in both the sync and async paths, and <code>(&quot;foo.bar&quot;,)</code> can no longer alias <code>(&quot;foo&quot;, &quot;bar&quot;)</code>.</li>
+              <li>Tested on Redis 7.4, 8.2 and 8.10. After two rounds of requested changes the maintainer approved it: &quot;the sync and async regression coverage looks comprehensive&quot;. I also opened a follow-up issue for collisions the index schema itself allows.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · LangGraph · Redis · open source</span>
+          <a class="more" href="https://github.com/redis-developer/langgraph-redis/pull/241" target="_blank" rel="noopener">See #241 <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/redis-developer/langgraph-redis/pull/262" target="_blank" rel="noopener">See #262 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/dotansimha/graphql-code-generator/pull/11106" target="_blank" rel="noopener">graphql-code-generator</a>
@@ -453,6 +470,40 @@
 
       <h3 id="work-projects" tabindex="-1">My projects</h3>
       <ul class="projects">
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/ci-timeline" target="_blank" rel="noopener">ci-timeline</a>
+          <p>Finds the jobs that decide how long a GitHub Actions run takes, and how much making each one faster would really save.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="shot"><img src="assets/work/ci-timeline.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="ci-timeline&#x27;s timeline of a real evalboard CI run: eight jobs side by side, with the critical path, the Windows check and then deploy, drawn in blue, 1m 50s in all, 94% of it the critical path running"></figure>
+            <ul class="highlights">
+              <li>Reads a run&#x27;s jobs and the workflow file at its commit, names the critical path, and replays the run with each job, or a whole matrix, taking no time, to show the most each change could save.</li>
+              <li>On 101 real runs from 12 repositories, in all 65 with jobs in parallel, making the slowest job instant would have saved less than half its running time, a median of 9%. In 38 of them the best change was a whole matrix job.</li>
+              <li class="broke"><strong>What broke:</strong> GitHub&#x27;s &quot;re-run failed jobs&quot; lists the jobs it didn&#x27;t re-run under the new attempt, with their old times, so they look re-run. ci-timeline spots them by timing, tested on a real recorded run.</li>
+              <li>157 tests on recorded and hand-written API responses, with no network. CI runs lint, mypy, the tests on Python 3.12 to 3.14, and the tool on its own run as a GitHub Action.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · GitHub Actions · SVG</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/ci-timeline#what-the-measurements-found" target="_blank" rel="noopener">See the results <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/ci-timeline#try-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/chatbridge" target="_blank" rel="noopener">chatbridge</a>
+          <p>One assistant for every chat channel: the same answers, with their sources, in a website widget, Slack, Telegram and Discord, and a handoff to a person when the documents don&#x27;t cover the question.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="shot"><img src="assets/work/chatbridge.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="chatbridge&#x27;s chat widget on a demo bike shop&#x27;s page: asked whether a bike ridden 30 km can be returned, it answers from the shop&#x27;s documents and shows the returns passage it used under the answer"></figure>
+            <ul class="highlights">
+              <li>One answer core behind every channel. Each adapter checks its platform&#x27;s signature before reading anything, and when the answer is a refusal, the customer is offered a handoff that keeps their email address for a person.</li>
+              <li>All 54 signature cases pass: valid, invalid, missing and replayed requests from Slack, Telegram and Discord. In front of grounded it adds about 10 to 30 ms, and it handed off 21 of 47 labelled questions, including all 19 the documents don&#x27;t cover.</li>
+              <li class="broke"><strong>What broke:</strong> Microsoft Teams couldn&#x27;t be built properly: new multi-tenant bots were deprecated after July 2025 and the emulator only works with them, so instead of a stub there&#x27;s a write-up of what it would take.</li>
+              <li>191 tests that can&#x27;t reach the network, and CI on Python 3.12 to 3.14. <code>docker compose up</code> runs it with a demo page.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · FastAPI · SQLite · Slack · Telegram · Discord</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/chatbridge#what-the-measurements-found" target="_blank" rel="noopener">See the results <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/chatbridge#try-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
         <li>
           <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/redflag" target="_blank" rel="noopener">redflag</a>
           <p>Spots the support tickets that are about to go wrong from their whole history, and escalates them to the right people in Zendesk and Slack before the customer gives up.</p>
@@ -821,10 +872,12 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
         <li><a href="https://github.com/mohsinaliwork686-rgb/hookline" target="_blank" rel="noopener">hookline</a> <span>delivers webhooks reliably, in .NET, retried and signed</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/grounded" target="_blank" rel="noopener">grounded</a> <span>answers from your own documents, every sentence cited and checked</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/redflag" target="_blank" rel="noopener">redflag</a> <span>spots support tickets about to go wrong, at a measured line</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/chatbridge" target="_blank" rel="noopener">chatbridge</a> <span>one assistant in a website widget, Slack, Telegram and Discord</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/ci-timeline" target="_blank" rel="noopener">ci-timeline</a> <span>shows which CI job is worth making faster</span></li>
       </ul>
 
       <h3>Up next</h3>
-      <p><strong>agent-trace</strong>, which records what an AI agent did, step by step: every tool call, retry and token on one timeline. In the same week, <strong>ci-timeline</strong>, which shows which CI step is actually making builds slow.</p>
+      <p><strong>agent-trace</strong>, which records what an AI agent did, step by step: every tool call, retry and token on one timeline. In the same week, <strong>paperwork</strong>, which pulls typed fields out of messy documents and checks them, and <strong>tablegate</strong>, a .NET server that gives AI agents safe, read-only access to a database.</p>
     </div>
   </dialog>
 
