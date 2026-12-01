@@ -364,6 +364,21 @@ nav button:hover { color: var(--text); }
 .projects p.result { margin: 6px 0 4px; color: var(--text); font-weight: 600; font-size: 0.97rem; text-wrap: pretty; }
 .projects p.result + p { margin-top: 0; }
 
+/* ------------------------------------------------ what maintainers said */
+
+.quotes { max-width: 1120px; margin-top: clamp(36px, 5vw, 56px); }
+.quotes h2 { margin: 0 0 18px; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; letter-spacing: -0.01em; }
+.quote-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.quote-list li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+.quote-list figure { margin: 0; }
+.quote-list blockquote { margin: 0 0 12px; padding-left: 14px; border-left: 2px solid var(--orange); }
+.quote-list blockquote p { margin: 0; color: var(--text); font-size: 1.05rem; line-height: 1.5; text-wrap: pretty; }
+.quote-list code { font-size: 0.92em; color: var(--cream); }
+.quote-list figcaption { color: var(--text-3); font-size: 0.9rem; }
+.quote-list figcaption a { color: var(--text-2); text-underline-offset: 3px; margin-left: 4px; }
+.quote-list figcaption a:hover { color: var(--text); }
+@media (max-width: 720px) { .quote-list { grid-template-columns: 1fr; } }
+
 /* ------------------------------------------------- try it: the refusal line */
 
 /* Two series, validated for the dark panel (OKLCH lightness band, chroma, colour-blind separation). */

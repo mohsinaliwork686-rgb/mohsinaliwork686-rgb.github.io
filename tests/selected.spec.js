@@ -228,3 +228,14 @@ test("every project of mine says what broke while building it", async ({ page })
     await expect(item.locator(".highlights li.broke strong")).toHaveText("What broke:")
   }
 })
+
+test("maintainers' words are quoted with a link to the review they come from", async ({ page }) => {
+  await page.goto("/")
+  const quotes = page.locator("section.quotes .quote-list > li")
+  expect(await quotes.count()).toBeGreaterThanOrEqual(2)
+  for (const quote of await quotes.all()) {
+    const cite = await quote.locator("blockquote").getAttribute("cite")
+    expect(cite).toMatch(/^https:\/\/github\.com\/.+\/pull\/\d+#pullrequestreview-\d+$/)
+    await expect(quote.locator("figcaption a")).toHaveAttribute("href", cite)
+  }
+})
