@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 23 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 24 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 23 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 24 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 23 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 24 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,8 +47,8 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>23 fixes</strong> merged into open-source libraries</button></li>
-        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>13 projects</strong> built in public, with tests and CI</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>24 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>16 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
     </section>
@@ -198,7 +198,7 @@
 <span class="add">+        .Where(type =&gt; type.IsSubclassOf(baseType)</span>
 <span class="add">+            &amp;&amp; !type.ContainsGenericParameters);</span></pre></figure>
           <a class="project-name" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245" target="_blank" rel="noopener">Swashbuckle.AspNetCore</a>
-          <p>Fixed five bugs in the Swagger and OpenAPI library for ASP.NET Core. All five merged, and the first three shipped in v11.0.0.</p>
+          <p>Fixed six bugs in the Swagger and OpenAPI library for ASP.NET Core. All six merged, and the first three shipped in v11.0.0.</p>
           <span class="tags">C# · open-source contribution</span>
         </li>
         <li>
@@ -324,8 +324,8 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>23 merged</span></a>
-          <a href="#work-projects" data-jump>My projects <span>13</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>24 merged</span></a>
+          <a href="#work-projects" data-jump>My projects <span>16</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
       </header>
@@ -349,7 +349,7 @@
         </li>
         <li>
           <a class="project-name" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245" target="_blank" rel="noopener">Swashbuckle.AspNetCore</a>
-          <p>Fixed five bugs in Swashbuckle, the Swagger and OpenAPI library for ASP.NET Core: two crashes with inheritance turned on, two kinds of set documented without their rule, and filter edits that piled up on every request, a bug open since 2020. All five merged; the first three shipped in v11.0.0.</p>
+          <p>Fixed six bugs in Swashbuckle, the Swagger and OpenAPI library for ASP.NET Core: two crashes with inheritance turned on, two kinds of set documented without their rule, filter edits that piled up on every request, a bug open since 2020, and streamed responses documented as empty objects with Newtonsoft.Json. All six merged; the first three shipped in v11.0.0.</p>
           <details class="details">
             <summary>Details</summary>
             <ul class="highlights">
@@ -357,6 +357,7 @@
               <li>A private or internal member marked <code>[JsonProperty]</code> crashed generation with Newtonsoft.Json. The maintainer pushed back on my first fix, which widened how members were found, so I narrowed it to the crash and added the snapshot test they asked for, and the PR was approved and merged.</li>
               <li>A property declared as <code>IReadOnlySet&lt;T&gt;</code> was documented as a plain array, without the <code>uniqueItems</code> rule that <code>ISet&lt;T&gt;</code> gets. Merged within half an hour of opening. <code>IImmutableSet&lt;T&gt;</code> had the same gap, which I fixed in a follow-up, tested on .NET 11 and 10, and merged 14 minutes after opening.</li>
               <li>A document filter that edited the document's <code>Info</code> was editing the configured one, so its changes piled up on every request. Each document now gets its own copy. The maintainer asked for two small changes, and merged it the same day.</li>
+              <li>With Newtonsoft.Json, an action returning <code>IAsyncEnumerable&lt;T&gt;</code> was documented as an empty object, though clients receive an array. Responses are now described as an array of <code>T</code>, while properties of that type keep their schema, because Newtonsoft.Json writes those as the iterator&#x27;s own fields, which I checked on a running app. <code>MapType</code> mappings and schema filters still see the original type. The maintainer asked for a snapshot test, then approved and merged it for v11.0.2.</li>
               <li>Tests for both serializers and both inheritance options, with snapshots of the generated documents, on .NET 8, 9 and 10.</li>
             </ul>
           </details>
@@ -366,6 +367,7 @@
           <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4246" target="_blank" rel="noopener">See #4246 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4272" target="_blank" rel="noopener">See #4272 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4273" target="_blank" rel="noopener">See #4273 <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4247" target="_blank" rel="noopener">See #4247 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/TestableIO/System.IO.Abstractions/pull/1591" target="_blank" rel="noopener">System.IO.Abstractions</a>
@@ -493,6 +495,62 @@
 
       <h3 id="work-projects" tabindex="-1">My projects</h3>
       <ul class="projects">
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/tablegate" target="_blank" rel="noopener">tablegate</a>
+          <p>An MCP server that lets Claude, Copilot or any AI assistant answer questions from a company&#x27;s PostgreSQL database, without letting it change anything, read what it shouldn&#x27;t, or run the database into the ground.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="console" aria-label="Real output from tablegate&#x27;s query check"><pre><span class="prompt">$ tablegate check "WITH gone AS (DELETE FROM orders RETURNING *) SELECT count(*) FROM gone"</span>
+blocked by the app check (forbidden_keyword): tablegate only runs read-only queries, and DELETE isn&#x27;t allowed in one. To suggest a change, call propose_change.
+<span class="prompt">$ tablegate check "SELECT hourly_rate FROM staff"</span>
+blocked by the app check (name_not_allowed): hourly_rate isn&#x27;t a table or column you can use. Call list_tables and describe_table to see what is available.
+<span class="prompt">$ tablegate check "SELECT status, count(*) FROM repairs GROUP BY 1"</span>
+allowed</pre></figure>
+            <ul class="highlights">
+              <li>Four tools: list the tables, describe one, run a read-only query, and propose a change that a person has to approve. Every query has to get past two independent layers: a database role that can only read views, with personal data masked inside them, and tablegate&#x27;s own check, which refuses anything but one plain <code>SELECT</code> over allowlisted tables, columns and functions, with cost, time and row limits. Every call goes into an append-only audit log.</li>
+              <li>Of 78 recorded tool calls that try to write, drop, read hidden or personal columns, chain statements, call dangerous functions or run a huge query, none got through, and none of 4,159 raw values appeared in any answer. All 47 ordinary business questions ran, none refused. A query takes 5.5 ms through tablegate over stdio (median), against 3.9 ms for the bare executor.</li>
+              <li class="broke"><strong>What broke:</strong> Any PostgreSQL role may change its own defaults, so on its own the read-only role could set its timeout to zero or turn off read-only for good. Through tablegate it can&#x27;t: the check refuses <code>ALTER</code> and <code>SET</code>, and tablegate sets both settings on every connection and again in every transaction.</li>
+              <li>197 tests: 128 of the check and lexer, and 69 against a real PostgreSQL covering the role, the executor, stdio and Streamable HTTP, the CLI, and the attack and business sets. C# on .NET 10 with the official ModelContextProtocol SDK; <code>docker compose up</code> runs the demo.</li>
+            </ul>
+          </details>
+          <span class="tags">C# · .NET · MCP · PostgreSQL</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/tablegate#what-the-measurements-found" target="_blank" rel="noopener">See the results <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/tablegate#try-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/agent-trace" target="_blank" rel="noopener">agent-trace</a>
+          <p>Shows what an AI agent actually did: every model call, tool call, retry and token on one timeline, as OpenTelemetry spans with what each call cost.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="shot"><img src="assets/work/agent-trace.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="agent-trace&#x27;s viewer on a real run against Claude: one question&#x27;s two model calls to claude-opus-5-5, of 4.12 and 3.63 seconds, each with the Anthropic SDK&#x27;s own span nested inside, and two tool calls under a millisecond between them, 1,606 tokens in and 298 out for $0.0124"></figure>
+            <ul class="highlights">
+              <li>A decorator or a <code>with</code> block turns agent code into spans named by the OpenTelemetry GenAI conventions, written to a JSON file that a bundled static viewer opens, or to any OTLP backend such as Jaeger, Grafana or Langfuse. Prompts and outputs aren&#x27;t recorded unless you turn that on, and then known kinds of secrets are masked first.</li>
+              <li>A real run against Claude Opus 5.5: 6 model calls for $0.0324, and the tokens agent-trace read matched the Anthropic SDK&#x27;s own spans on 6 of 6 calls. A traced Claude call costs 0.29 to 0.32 ms on a 2014 laptop CPU, about 0.03% of a one-second model call. With content capture on, all 27 of 27 fake secrets that have a shape were kept out of the trace, and none of the 9 without one was caught, which is why content is off by default.</li>
+              <li class="broke"><strong>What broke:</strong> The Claude SDK started tracing itself, so a wrapped call gave two model-call spans, and a backend summing tokens over every span counted them twice. The totals now count the outermost span only.</li>
+              <li>153 tests on OpenTelemetry&#x27;s in-memory exporter, with no network and no key. CI runs lint and types, Python 3.12 to 3.14, the viewer on Node 20 and 22, and the examples that trace llm-router and grounded from outside, with no change to either.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · OpenTelemetry · Claude · JavaScript</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/agent-trace#what-the-measurements-found" target="_blank" rel="noopener">See the results <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/agent-trace#try-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/paperwork" target="_blank" rel="noopener">paperwork</a>
+          <p>Reads invoices, purchase orders and customer forms into typed fields, and marks the ones a person should check instead of guessing them.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="shot"><img src="assets/work/paperwork.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="paperwork&#x27;s review page for a phone photo of an invoice read by Claude Haiku 5.5: the photo beside its fields, 1 of 29 fields to check, because line 2&#x27;s 4 × 31.50 is 126.00 but the line total says 136.00"></figure>
+            <ul class="highlights">
+              <li>Reads clean PDFs, scans and phone photos into a fixed Pydantic schema with Claude&#x27;s structured output and vision, then checks every field with things that can be verified: does it parse, does the IBAN&#x27;s checksum hold, do the lines add up, do the dates make sense together, does the value appear in a second read of the page. A field that fails goes to a small review page instead of into the accounts.</li>
+              <li>On 90 labelled files, 30 made-up documents each as a clean PDF, a scan and a phone photo, Claude Haiku 5.5 read all 2,253 fields right in each of three passes, for about $0.001 a page, and every pass flagged all 21 copies of the seven documents that are wrong on purpose. The pages are synthetic, so 100% here is a ceiling, not a promise.</li>
+              <li class="broke"><strong>What broke:</strong> With Claude, the OCR second read cost more than it caught: Claude read every field right, and the OCR comparison still marked 133 of them, because tesseract misread the page. The scoring rules were fixed before the run, so I left them alone and wrote down what I&#x27;d try next.</li>
+              <li>187 tests with no network and no key; no test calls a model. CI runs lint and types and the tests on Python 3.12 to 3.14. <code>docker compose up</code> runs the review page on the demo files, with no key.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · Pydantic · Claude · FastAPI · SQLite</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/paperwork#what-the-measurements-found" target="_blank" rel="noopener">See the results <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/paperwork#try-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
         <li>
           <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/ci-timeline" target="_blank" rel="noopener">ci-timeline</a>
           <p>Finds the jobs that decide how long a GitHub Actions run takes, and how much making each one faster would really save.</p>
@@ -897,10 +955,13 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
         <li><a href="https://github.com/mohsinaliwork686-rgb/redflag" target="_blank" rel="noopener">redflag</a> <span>spots support tickets about to go wrong, at a measured line</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/chatbridge" target="_blank" rel="noopener">chatbridge</a> <span>one assistant in a website widget, Slack, Telegram and Discord</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/ci-timeline" target="_blank" rel="noopener">ci-timeline</a> <span>shows which CI job is worth making faster</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/paperwork" target="_blank" rel="noopener">paperwork</a> <span>reads business documents into typed fields, and marks the ones to check</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/agent-trace" target="_blank" rel="noopener">agent-trace</a> <span>shows every model call, tool call and token an AI agent made</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/tablegate" target="_blank" rel="noopener">tablegate</a> <span>lets AI assistants read a company database safely, in .NET</span></li>
       </ul>
 
       <h3>Up next</h3>
-      <p><strong>agent-trace</strong>, which records what an AI agent did, step by step: every tool call, retry and token on one timeline. In the same week, <strong>paperwork</strong>, which pulls typed fields out of messy documents and checks them, and <strong>tablegate</strong>, a .NET server that gives AI agents safe, read-only access to a database.</p>
+      <p>More fixes to the open-source libraries I use, with several pull requests already waiting for review.</p>
     </div>
   </dialog>
 
