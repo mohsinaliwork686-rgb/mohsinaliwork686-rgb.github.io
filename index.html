@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 24 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 25 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 24 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 25 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 24 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 25 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,7 +47,7 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>24 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>25 fixes</strong> merged into open-source libraries</button></li>
         <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>16 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
@@ -198,7 +198,7 @@
 <span class="add">+        .Where(type =&gt; type.IsSubclassOf(baseType)</span>
 <span class="add">+            &amp;&amp; !type.ContainsGenericParameters);</span></pre></figure>
           <a class="project-name" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245" target="_blank" rel="noopener">Swashbuckle.AspNetCore</a>
-          <p>Fixed six bugs in the Swagger and OpenAPI library for ASP.NET Core. All six merged, and the first three shipped in v11.0.0.</p>
+          <p>Fixed seven bugs in the Swagger and OpenAPI library for ASP.NET Core. All seven merged, and the first three shipped in v11.0.0.</p>
           <span class="tags">C# · open-source contribution</span>
         </li>
         <li>
@@ -324,7 +324,7 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>24 merged</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>25 merged</span></a>
           <a href="#work-projects" data-jump>My projects <span>16</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
@@ -349,7 +349,7 @@
         </li>
         <li>
           <a class="project-name" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245" target="_blank" rel="noopener">Swashbuckle.AspNetCore</a>
-          <p>Fixed six bugs in Swashbuckle, the Swagger and OpenAPI library for ASP.NET Core: two crashes with inheritance turned on, two kinds of set documented without their rule, filter edits that piled up on every request, a bug open since 2020, and streamed responses documented as empty objects with Newtonsoft.Json. All six merged; the first three shipped in v11.0.0.</p>
+          <p>Fixed seven bugs in Swashbuckle, the Swagger and OpenAPI library for ASP.NET Core: two crashes with inheritance turned on, two kinds of set documented without their rule, filter edits that piled up on every request, a bug open since 2020, streamed responses documented as empty objects with Newtonsoft.Json, and named form parameters documented with fields that don&#x27;t bind, open since 2022. All seven merged; the first three shipped in v11.0.0.</p>
           <details class="details">
             <summary>Details</summary>
             <ul class="highlights">
@@ -358,6 +358,7 @@
               <li>A property declared as <code>IReadOnlySet&lt;T&gt;</code> was documented as a plain array, without the <code>uniqueItems</code> rule that <code>ISet&lt;T&gt;</code> gets. Merged within half an hour of opening. <code>IImmutableSet&lt;T&gt;</code> had the same gap, which I fixed in a follow-up, tested on .NET 11 and 10, and merged 14 minutes after opening.</li>
               <li>A document filter that edited the document's <code>Info</code> was editing the configured one, so its changes piled up on every request. Each document now gets its own copy. The maintainer asked for two small changes, and merged it the same day.</li>
               <li>With Newtonsoft.Json, an action returning <code>IAsyncEnumerable&lt;T&gt;</code> was documented as an empty object, though clients receive an array. Responses are now described as an array of <code>T</code>, while properties of that type keep their schema, because Newtonsoft.Json writes those as the iterator&#x27;s own fields, which I checked on a running app. <code>MapType</code> mappings and schema filters still see the original type. The maintainer asked for a snapshot test, then approved and merged it for v11.0.2.</li>
+              <li>With <code>[FromForm(Name = &quot;ChildItem&quot;)]</code>, MVC binds the parameter&#x27;s properties as <code>ChildItem.Id</code> and <code>ChildItem.Name</code>, but they were documented as plain <code>Id</code> and <code>Name</code>, which don&#x27;t bind, and a second form parameter named <code>Id</code> crashed generation. Each property now gets the parameter&#x27;s name in front, nested ones included, and I posted every documented field to a running app to check that it binds. ASP.NET Core 12 fixes this itself, so as the maintainer suggested, the change applies only before 12; he asked whether the tests would still pass on 12, so I made them run unchanged on every version. Approved and merged for v11.0.2, closing a bug open since 2022.</li>
               <li>Tests for both serializers and both inheritance options, with snapshots of the generated documents, on .NET 8, 9 and 10.</li>
             </ul>
           </details>
@@ -368,6 +369,7 @@
           <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4272" target="_blank" rel="noopener">See #4272 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4273" target="_blank" rel="noopener">See #4273 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4247" target="_blank" rel="noopener">See #4247 <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4314" target="_blank" rel="noopener">See #4314 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/TestableIO/System.IO.Abstractions/pull/1591" target="_blank" rel="noopener">System.IO.Abstractions</a>
