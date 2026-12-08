@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 25 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 27 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 25 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 27 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 25 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 27 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,7 +47,7 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>25 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>27 fixes</strong> merged into open-source libraries</button></li>
         <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>16 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
@@ -210,7 +210,7 @@
 <span class="add">+    multiplexer.AttachProfiling(message, pair.Key.ServerEndPoint);</span>
 <span class="add">+  }</span></pre></figure>
           <a class="project-name" href="https://github.com/StackExchange/StackExchange.Redis/pull/3313" target="_blank" rel="noopener">StackExchange.Redis</a>
-          <p>Fixed a bug in the most widely used Redis client for .NET. Merged the same day, and shipped in release 3.4.29.</p>
+          <p>Fixed two bugs in the most widely used Redis client for .NET. Both merged, and the first shipped in release 3.4.29.</p>
           <span class="tags">C# · open-source contribution</span>
         </li>
       </ul>
@@ -324,7 +324,7 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>25 merged</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>27 merged</span></a>
           <a href="#work-projects" data-jump>My projects <span>16</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
@@ -335,17 +335,19 @@
       <ul class="projects">
         <li>
           <a class="project-name" href="https://github.com/StackExchange/StackExchange.Redis/pull/3313" target="_blank" rel="noopener">StackExchange.Redis</a>
-          <p>Fixed a bug in StackExchange.Redis, the most widely used Redis client for .NET: commands sent in a batch never showed up in its profiler. Merged.</p>
+          <p>Fixed two bugs in StackExchange.Redis, the most widely used Redis client for .NET: commands sent in a batch never showed up in its profiler, and an autocomplete search on a sorted set came back empty when the prefix looked like a number, a bug open since 2019. Both merged.</p>
           <details class="details">
             <summary>Details</summary>
             <ul class="highlights">
               <li>Batches skipped the one place where profiling was switched on. Moved that step into a method both paths share, so they cannot drift apart again. The issue had been open since 2022.</li>
               <li>Reproduced it first, then added a test that fails without the fix and passes with it, and ran every other test that uses batches. A maintainer approved it within half an hour and merged it the same day, and it shipped in release 3.4.29.</li>
               <li>Also reviewed the maintainer's own fix for an IPv6 parsing bug and found a place it missed, where a server's new address would silently vanish. The maintainer fixed it, with tests, before merging.</li>
+              <li>Asking a sorted set for the members that start with <code>0123</code> returned nothing, because the client read <code>0123</code> as the number 123 when it put the range&#x27;s two bounds in order, and swapped them. Bounds are now compared as raw bytes, the way Redis orders them, and counting a range follows the same order, while removing one still doesn&#x27;t reorder, since that could delete members nobody asked for. Tests for text, number and byte-array bounds that fail without the fix. The maintainer called the write-up &quot;genuinely excellent&quot; and raised five points; I covered all five, and he approved and merged it, closing a bug open since 2019.</li>
             </ul>
           </details>
           <span class="tags">C# · .NET · open source</span>
-          <a class="more" href="https://github.com/StackExchange/StackExchange.Redis/pull/3313" target="_blank" rel="noopener">See the pull request <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/StackExchange/StackExchange.Redis/pull/3313" target="_blank" rel="noopener">See #3313 <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/seredis/StackExchange.Redis/pull/3334" target="_blank" rel="noopener">See #3334 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245" target="_blank" rel="noopener">Swashbuckle.AspNetCore</a>
@@ -373,7 +375,7 @@
         </li>
         <li>
           <a class="project-name" href="https://github.com/TestableIO/System.IO.Abstractions/pull/1591" target="_blank" rel="noopener">System.IO.Abstractions</a>
-          <p>Fixed three bugs in System.IO.Abstractions, the .NET library for testing code that uses the file system: on Linux and macOS its mock file system named the root drive <code>/:\</code> and listed it twice, and rejected names made only of whitespace, which both systems allow; and a recursive delete removed locked files, a bug open since 2021. All three merged, and the first shipped the same day in v23.0.1.</p>
+          <p>Fixed four bugs in System.IO.Abstractions, the .NET library for testing code that uses the file system: on Linux and macOS its mock file system named the root drive <code>/:\</code> and listed it twice, and rejected names made only of whitespace, which both systems allow; a recursive delete removed locked files, a bug open since 2021; and on .NET Core a search for <code>*.xls</code> also found <code>.xlsx</code> files, open since 2022. All four merged; the first shipped the same day in v23.0.1, and the other three in v23.1.1.</p>
           <details class="details">
             <summary>Details</summary>
             <ul class="highlights">
@@ -381,12 +383,14 @@
               <li>Two Unix-only tests that fail without the fix, and the full suite on .NET 8, 9, 10 and 11. The maintainer approved and merged it about half an hour after I opened it.</li>
               <li><code>File.Delete</code> refused to delete a file whose sharing mode doesn&#x27;t allow deletion, but a recursive <code>Directory.Delete</code> removed it anyway. The files in the tree are now checked first, and a locked one stops the delete with the same error, before anything is removed. Two tests that fail without the fix, and one that makes sure files that allow deletion still go. Approved and merged three days after I opened it.</li>
               <li>The mock treated a name made only of whitespace as empty on every platform, but .NET only does that on Windows. One new check keeps the Windows rule and lets Linux and macOS accept these names, in the five places that tested for it. 22 existing tests that asserted the Windows rule everywhere now run only on Windows, and the new Unix tests fail without the fix. Approved and merged minutes after the delete fix.</li>
+              <li>On .NET Core and .NET 5 and later, the mock matched a three-character extension against longer ones, so <code>*.xls</code> found <code>book.xlsx</code>, though the real <code>Directory</code> there returns only <code>book.xls</code>; the longer match is a .NET Framework rule. It now applies only on .NET Framework, through a runtime check, because the .NET Standard builds can run on either. New tests that fail without the fix, each result checked against the real <code>Directory</code> on .NET 8, 9 and 10, and the two old tests now run only on .NET Framework. Approved and merged nine days after I opened it, and shipped the same day in v23.1.1.</li>
             </ul>
           </details>
           <span class="tags">C# · .NET · open source</span>
           <a class="more" href="https://github.com/TestableIO/System.IO.Abstractions/pull/1591" target="_blank" rel="noopener">See #1591 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/TestableIO/System.IO.Abstractions/pull/1607" target="_blank" rel="noopener">See #1607 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/TestableIO/System.IO.Abstractions/pull/1608" target="_blank" rel="noopener">See #1608 <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/TestableIO/System.IO.Abstractions/pull/1611" target="_blank" rel="noopener">See #1611 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/thomhurst/TUnit/pull/7799" target="_blank" rel="noopener">TUnit</a>
