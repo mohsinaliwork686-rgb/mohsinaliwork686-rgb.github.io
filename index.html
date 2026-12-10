@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 27 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 28 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 27 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 28 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 27 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 28 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,7 +47,7 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>27 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>28 fixes</strong> merged into open-source libraries</button></li>
         <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>16 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
@@ -324,7 +324,7 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>27 merged</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>28 merged</span></a>
           <a href="#work-projects" data-jump>My projects <span>16</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
@@ -436,6 +436,19 @@
           <span class="tags">Python · LangGraph · Redis · open source</span>
           <a class="more" href="https://github.com/redis-developer/langgraph-redis/pull/241" target="_blank" rel="noopener">See #241 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/redis-developer/langgraph-redis/pull/262" target="_blank" rel="noopener">See #262 <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <a class="project-name" href="https://github.com/redis/redis-vl-python/pull/893" target="_blank" rel="noopener">RedisVL</a>
+          <p>Fixed a bug in RedisVL, Redis&#x27;s vector library for AI apps: with <code>decode_responses=True</code>, <code>fetch()</code> on a HASH index crashed with a <code>UnicodeDecodeError</code> on binary vector fields. Merged.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <ul class="highlights">
+              <li>redis-py decoded every value in the record as text, the vector&#x27;s raw bytes included, so the read failed before RedisVL saw the record, in both the sync and async index. Records are now read as bytes and decoded afterwards, so vector and text fields come back the same as with <code>decode_responses=False</code>.</li>
+              <li>Tested on both settings, sync and async, on four redis-py versions from 7.1 to 8.2, and the new checks fail without the fix. The maintainer asked for two rounds of changes: first the new tests folded into an existing one, so the fetch also runs under every other client setting; then, after I rebased onto main and updated the test fakes a newly merged change relied on, a method the fakes no longer needed removed. He approved and merged it eight days after I opened it.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · Redis · vector search · open source</span>
+          <a class="more" href="https://github.com/redis/redis-vl-python/pull/893" target="_blank" rel="noopener">See #893 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/dotansimha/graphql-code-generator/pull/11106" target="_blank" rel="noopener">graphql-code-generator</a>
