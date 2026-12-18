@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 29 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 30 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 29 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 30 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 29 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 30 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,8 +47,8 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>29 fixes</strong> merged into open-source libraries</button></li>
-        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>16 projects</strong> built in public, with tests and CI</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>30 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>17 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
     </section>
@@ -324,8 +324,8 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>29 merged</span></a>
-          <a href="#work-projects" data-jump>My projects <span>16</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>30 merged</span></a>
+          <a href="#work-projects" data-jump>My projects <span>17</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
       </header>
@@ -472,18 +472,20 @@
         </li>
         <li>
           <a class="project-name" href="https://github.com/authlib/authlib/pull/1009" target="_blank" rel="noopener">Authlib</a>
-          <p>Fixed two bugs in how Authlib, a Python library for OAuth and OpenID Connect, renews expired tokens. Both merged.</p>
+          <p>Fixed three bugs in how Authlib, a Python library for OAuth and OpenID Connect, renews expired tokens. All three merged.</p>
           <details class="details">
             <summary>Details</summary>
             <ul class="highlights">
               <li>Asking for a token with an explicit <code>client_credentials</code> grant never stored the grant, so once the token expired the next request failed instead of fetching a new one. The issue had been open since 2024.</li>
               <li>The fix is in the shared client, so it covers the Requests session and both HTTPX clients, with a test for each that fails without it. Merged within nine hours of opening.</li>
               <li>A renewed token lost the app's <code>access_token_params</code>, so a server that requires a parameter such as <code>audience</code> rejected the renewal. Every automatic fetch now sends them, and a server's metadata document can't set them. Tested on the Requests session, both HTTPX clients, Flask and Starlette.</li>
+              <li>A client given its token URL only in <code>fetch_token</code>, not as <code>token_endpoint</code>, couldn&#x27;t renew an expired <code>client_credentials</code> token: the renewal went out with no URL. <code>fetch_token</code> now remembers the URL when no endpoint is set, and never replaces one that is. Three tests that fail without it, for the Requests session and both HTTPX clients, closing an issue open since 2024.</li>
             </ul>
           </details>
           <span class="tags">Python · OAuth · open source</span>
           <a class="more" href="https://github.com/authlib/authlib/pull/1009" target="_blank" rel="noopener">See #1009 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/authlib/authlib/pull/1026" target="_blank" rel="noopener">See #1026 <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/authlib/authlib/pull/1081" target="_blank" rel="noopener">See #1081 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/tornadoweb/tornado/pull/3875" target="_blank" rel="noopener">Tornado</a>
@@ -517,6 +519,30 @@
 
       <h3 id="work-projects" tabindex="-1">My projects</h3>
       <ul class="projects">
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/sqlclinic" target="_blank" rel="noopener">sqlclinic</a>
+          <p>A SQL Server performance clinic for .NET apps: a deliberately slow order API with about a million rows and five planted problems, and the tools that find them, an N+1 detector for EF Core, a Query Store reader, and a report that explains each finding with evidence.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="console" aria-label="Real output from sqlclinic&#x27;s report on the full data"><pre><span class="prompt">$ dotnet run --project samples/OrderApi -- report</span>
+Called 38 endpoints, every problem and its fix.
+Read 15 queries&#x27; plans and 38 requests: 5 findings, in &hellip;/sqlclinic-report.md.
+  1. The plan depends on the value of @status
+  2. Missing index on dbo.Customers (Email)
+  3. Large column in a list: dbo.Products.Description
+  4. DATEPART on dbo.Orders.OrderDate stops a seek
+  5. N+1 queries in GET /orders/recent</pre></figure>
+            <ul class="highlights">
+              <li>Five problems that make real EF Core apps slow, each behind its own endpoint with its fix next to it: an N+1, a missing index, <code>DATEPART</code> on an indexed column, parameter sniffing on skewed data, and a list that loads every product&#x27;s long description to show three columns. The report reads Query Store&#x27;s plans and the N+1 detector&#x27;s commands, finds all five, and flags none of the fixes.</li>
+              <li>Measured with BenchmarkDotNet on the full data, every call kept: each fix makes the typical call 7.7 to 26 times faster. The order-status query, run through the plan compiled for a rare status, read 749,605 pages instead of 1,464 and took 359 ms instead of 46 ms.</li>
+              <li class="broke"><strong>What broke:</strong> The missing index left no hint. The email lookup&#x27;s plan is trivial, and SQL Server skips its missing-index check for trivial plans, so there was nothing to read. The report now reads the scan itself: a big table, a filter on a column no index starts with, and a few rows kept.</li>
+              <li>128 tests: 71 without a database, on plans captured from SQL Server 2022, and 57 against a real SQL Server in Docker through Testcontainers, all in CI. C# on .NET 10, ASP.NET Core minimal APIs and EF Core 10.</li>
+            </ul>
+          </details>
+          <span class="tags">C# · .NET · EF Core · SQL Server</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/sqlclinic#the-numbers" target="_blank" rel="noopener">See the numbers <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/sqlclinic#run-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
         <li>
           <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/tablegate" target="_blank" rel="noopener">tablegate</a>
           <p>An MCP server that lets Claude, Copilot or any AI assistant answer questions from a company&#x27;s PostgreSQL database, without letting it change anything, read what it shouldn&#x27;t, or run the database into the ground.</p>
@@ -980,10 +1006,11 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
         <li><a href="https://github.com/mohsinaliwork686-rgb/paperwork" target="_blank" rel="noopener">paperwork</a> <span>reads business documents into typed fields, and marks the ones to check</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/agent-trace" target="_blank" rel="noopener">agent-trace</a> <span>shows every model call, tool call and token an AI agent made</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/tablegate" target="_blank" rel="noopener">tablegate</a> <span>lets AI assistants read a company database safely, in .NET</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/sqlclinic" target="_blank" rel="noopener">sqlclinic</a> <span>finds why a .NET app&#x27;s SQL Server queries are slow, and measures each fix</span></li>
       </ul>
 
       <h3>Up next</h3>
-      <p>More fixes to the open-source libraries I use, with several pull requests already waiting for review.</p>
+      <p>An n8n add-on that scores each new lead with Claude and puts it in a CRM, and more fixes to the open-source libraries I use, with several pull requests already waiting for review.</p>
     </div>
   </dialog>
 

@@ -94,7 +94,7 @@ test("every project of mine links to the steps for running it", async ({ page })
       checked++
     }
   }
-  expect(checked).toBe(20)
+  expect(checked).toBe(21)
 })
 
 test("every project in the work section is a complete entry in a list", async ({ page }) => {
@@ -114,7 +114,7 @@ test("work cards stay short, with the highlights one click away", async ({ page 
   await page.locator('section.selected button[data-open="work"]').click()
   const dialog = page.locator("dialog#work")
   const details = dialog.locator(".projects > li > .details")
-  expect(await details.count()).toBe(27)
+  expect(await details.count()).toBe(28)
   for (const d of await details.all()) await expect(d).not.toHaveAttribute("open", "")
   await expect(dialog.locator(".highlights").first()).toBeHidden()
 
