@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 33 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 34 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 33 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 34 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 33 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 34 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,8 +47,8 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>33 fixes</strong> merged into open-source libraries</button></li>
-        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>19 projects</strong> built in public, with tests and CI</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>34 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>20 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
     </section>
@@ -324,8 +324,8 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>33 merged</span></a>
-          <a href="#work-projects" data-jump>My projects <span>19</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>34 merged</span></a>
+          <a href="#work-projects" data-jump>My projects <span>20</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
       </header>
@@ -499,6 +499,19 @@
           <a class="more" href="https://github.com/dotansimha/graphql-code-generator/pull/11120" target="_blank" rel="noopener">See #11120 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
+          <a class="project-name" href="https://github.com/dreamshiftdev/dreamshift/pull/8222" target="_blank" rel="noopener">Dreamshift</a>
+          <p>Fixed file searches in Dreamshift, a self-hosted app for background AI agents: one folder the app couldn&#x27;t read, such as a database&#x27;s data folder, made the whole search count as failed, even when it had found matches. Merged.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <ul class="highlights">
+              <li>Both ripgrep and grep exit with an error code when they can&#x27;t read something on the way, and the app took any such code as a failure. Now the matches count, and the skipped folders are still named. A folder that can&#x27;t be read at all, a wrong path and a broken pattern are still errors.</li>
+              <li>The first review found that my fix only worked with the ripgrep version I had, because newer ones word the message differently. The new test now passes with four versions of ripgrep, GNU grep and ugrep, and fails with all six without the fix.</li>
+            </ul>
+          </details>
+          <span class="tags">TypeScript · Node.js · open source</span>
+          <a class="more" href="https://github.com/dreamshiftdev/dreamshift/pull/8222" target="_blank" rel="noopener">See the pull request <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
           <a class="project-name" href="https://github.com/authlib/authlib/pull/1009" target="_blank" rel="noopener">Authlib</a>
           <p>Fixed three bugs in how Authlib, a Python library for OAuth and OpenID Connect, renews expired tokens. All three merged.</p>
           <details class="details">
@@ -547,6 +560,24 @@
 
       <h3 id="work-projects" tabindex="-1">My projects</h3>
       <ul class="projects">
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/clearhaul" target="_blank" rel="noopener">clearhaul</a>
+          <p>Helps a truck driver pick the safest route: it compares three truck routes by the weather each stretch will have when the truck gets there, rates every checkpoint for the load, and recommends one with the reason. Built from a written brief, and live.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="shot"><img src="assets/work/clearhaul.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="clearhaul comparing three truck routes from Sacramento to Salt Lake City: the recommended one goes south around the snow, with an arrival time and a risk colour at each checkpoint, over a map of the weather risk"></figure>
+            <ul class="highlights">
+              <li>For a 42,000 lb load from Sacramento to Salt Lake City on the afternoon of 30 December, the fastest route and one other each had 10 miles rated Severe. It picked the one with none, and said that it takes 4 h 41 min longer.</li>
+              <li>The brief&#x27;s risk table had gaps and limits that sat in two columns at once. Each choice I made there is one line in the README, and a test at that exact number.</li>
+              <li>The map plays the 48 hours of weather after departure. All of it loads once, so moving the slider sends no request, and a frame takes about 5 ms to draw.</li>
+              <li class="broke"><strong>What broke:</strong> To save requests, I first rounded each checkpoint to a grid of about 3.5 miles before asking for its weather. In the mountains that can be another valley&#x27;s forecast, which showed when I checked a live plan against the forecast service. It now asks for the checkpoint itself, to within about 30 feet.</li>
+              <li>115 tests on the server and 24 on the page, with no network and no keys, in CI.</li>
+            </ul>
+          </details>
+          <span class="tags">Python · Django · React · TypeScript · MapLibre</span>
+          <a class="more" href="https://clearhaul-psi.vercel.app" target="_blank" rel="noopener">Try it live <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/clearhaul#run-it-on-your-computer" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
         <li>
           <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/leadflow" target="_blank" rel="noopener">leadflow</a>
           <p>An add-on and workflows for n8n, the automation tool, that sort a small business&#x27;s new enquiries: Claude scores each one against the business&#x27;s own rules, with its reasons, and the lead goes into HubSpot once, with a Slack message if it&#x27;s hot and a draft reply for a person to check.</p>
@@ -1075,6 +1106,7 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
         <li><a href="https://github.com/mohsinaliwork686-rgb/sqlclinic" target="_blank" rel="noopener">sqlclinic</a> <span>finds why a .NET app&#x27;s SQL Server queries are slow, and measures each fix</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/callbook" target="_blank" rel="noopener">callbook</a> <span>answers a small business&#x27;s phone and books appointments</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/leadflow" target="_blank" rel="noopener">leadflow</a> <span>scores new leads with Claude in n8n, and files each one in HubSpot once</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/clearhaul" target="_blank" rel="noopener">clearhaul</a> <span>picks a truck route by the weather it will meet, with a live demo</span></li>
       </ul>
 
       <h3>Up next</h3>
