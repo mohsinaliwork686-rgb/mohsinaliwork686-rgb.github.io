@@ -572,7 +572,8 @@
               <li>A change and its message are saved in one transaction and sent afterwards (an outbox), so orders are taken even while the broker is down. Each service remembers which messages it has handled (an inbox), so a repeated one changes nothing.</li>
               <li>A message that keeps failing is put aside after five tries, on a small page that sends it again once the cause is fixed. Every order can be followed through all three services in one trace.</li>
               <li class="broke"><strong>What broke:</strong> Two copies of a service, started together on an empty server, both created the same database, and one of them stopped with an error. Now they take turns, and a test starts six at once.</li>
-              <li>134 tests on a real PostgreSQL and Microsoft&#x27;s Service Bus emulator, and the crash test, all in CI. The Azure setup is written in Bicep with no passwords, and compiles in CI. It hasn&#x27;t been deployed yet.</li>
+              <li>It also ran on Azure for a test, set up with Bicep and no passwords: 200 orders were all confirmed, 100 of them while all three services were restarted. I deleted it afterwards.</li>
+              <li>136 tests on a real PostgreSQL and Microsoft&#x27;s Service Bus emulator, and the crash test, all in CI.</li>
             </ul>
           </details>
           <span class="tags">C# · .NET · Azure Service Bus · PostgreSQL · Bicep</span>
