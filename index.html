@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 34 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 35 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 34 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 35 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 34 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 35 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,8 +47,8 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>34 fixes</strong> merged into open-source libraries</button></li>
-        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>20 projects</strong> built in public, with tests and CI</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>35 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>21 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
     </section>
@@ -324,8 +324,8 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>34 merged</span></a>
-          <a href="#work-projects" data-jump>My projects <span>20</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>35 merged</span></a>
+          <a href="#work-projects" data-jump>My projects <span>21</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
       </header>
@@ -415,6 +415,7 @@
             <ul class="highlights">
               <li>The last row was fixed at the old format&#x27;s limit whatever version was asked for, so <code>A:B</code> wasn&#x27;t recognised as whole columns any more and was written back as <code>A$1:B$65536</code>. It now uses the version&#x27;s own last row, as Apache POI, the Java library NPOI is ported from, already does.</li>
               <li>The maintainer&#x27;s review caught that my first version turned <code>$A:$B</code> into <code>A:B</code>, which would shift a copied formula. Whole-column references now keep each <code>$</code>, in both formats, with tests for every mix of them that fail without the fix.</li>
+              <li>Second fix (<a href="https://github.com/nissl-lab/npoi/pull/2035" target="_blank" rel="noopener">#2035</a>): in an encrypted <code>.xls</code> file, a few records are never encrypted. When one of those was read, the reader took as many bytes as the buffer could hold and not as many as it was asked for, so everything after it was read from the wrong place. Two new tests fail without the fix.</li>
             </ul>
           </details>
           <span class="tags">C# · .NET · open source</span>
@@ -560,6 +561,24 @@
 
       <h3 id="work-projects" tabindex="-1">My projects</h3>
       <ul class="projects">
+        <li>
+          <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/orderflow" target="_blank" rel="noopener">orderflow</a>
+          <p>An order backend that doesn&#x27;t lose or double an order when a service dies halfway: three small .NET services for the order, the payment and the stock, which talk through Azure Service Bus.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <figure class="shot"><img src="assets/work/orderflow.jpg" width="1120" height="206" loading="lazy" decoding="async" alt="One order followed in Jaeger: the request to the orders service takes 6.4 milliseconds, then payments and stock each handle the order at the same time, and orders handles both answers, 93.9 milliseconds in all"></figure>
+            <ul class="highlights">
+              <li>I placed 900 orders while a service was killed every four seconds or so, 73 times in all. None was lost, charged twice or left half done. The same test with the safeguards switched off found 24 of 300 orders charged more than once, which shows that the test can fail.</li>
+              <li>A change and its message are saved in one transaction and sent afterwards (an outbox), so orders are taken even while the broker is down. Each service remembers which messages it has handled (an inbox), so a repeated one changes nothing.</li>
+              <li>A message that keeps failing is put aside after five tries, on a small page that sends it again once the cause is fixed. Every order can be followed through all three services in one trace.</li>
+              <li class="broke"><strong>What broke:</strong> Two copies of a service, started together on an empty server, both created the same database, and one of them stopped with an error. Now they take turns, and a test starts six at once.</li>
+              <li>134 tests on a real PostgreSQL and Microsoft&#x27;s Service Bus emulator, and the crash test, all in CI. The Azure setup is written in Bicep with no passwords, and compiles in CI. It hasn&#x27;t been deployed yet.</li>
+            </ul>
+          </details>
+          <span class="tags">C# · .NET · Azure Service Bus · PostgreSQL · Bicep</span>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/orderflow#killing-it-at-random" target="_blank" rel="noopener">See the numbers <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="https://github.com/mohsinaliwork686-rgb/orderflow#run-it" target="_blank" rel="noopener">Run it yourself <span aria-hidden="true">&rarr;</span></a>
+        </li>
         <li>
           <a class="project-name" href="https://github.com/mohsinaliwork686-rgb/clearhaul" target="_blank" rel="noopener">clearhaul</a>
           <p>Helps a truck driver pick the safest route: it compares three truck routes by the weather each stretch will have when the truck gets there, rates every checkpoint for the load, and recommends one with the reason. Built from a written brief, and live.</p>
@@ -1107,10 +1126,11 @@ Found 4 errors and 7 warnings in 3 files scanned. 3 fixable with --fix.</pre></f
         <li><a href="https://github.com/mohsinaliwork686-rgb/callbook" target="_blank" rel="noopener">callbook</a> <span>answers a small business&#x27;s phone and books appointments</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/leadflow" target="_blank" rel="noopener">leadflow</a> <span>scores new leads with Claude in n8n, and files each one in HubSpot once</span></li>
         <li><a href="https://github.com/mohsinaliwork686-rgb/clearhaul" target="_blank" rel="noopener">clearhaul</a> <span>picks a truck route by the weather it will meet, with a live demo</span></li>
+        <li><a href="https://github.com/mohsinaliwork686-rgb/orderflow" target="_blank" rel="noopener">orderflow</a> <span>takes orders without losing or doubling one when a service dies</span></li>
       </ul>
 
       <h3>Up next</h3>
-      <p>An order backend on Azure that neither loses an order nor handles one twice, and more fixes to the open-source libraries I use, with several pull requests already waiting for review.</p>
+      <p>Orderflow running on Azure for a day, and more fixes to the open-source libraries I use, with several pull requests already waiting for review.</p>
     </div>
   </dialog>
 
