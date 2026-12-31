@@ -566,7 +566,7 @@
           <p>An order backend that doesn&#x27;t lose or double an order when a service dies halfway: three small .NET services for the order, the payment and the stock, which talk through Azure Service Bus.</p>
           <details class="details">
             <summary>Details</summary>
-            <figure class="shot"><img src="assets/work/orderflow.jpg" width="1120" height="206" loading="lazy" decoding="async" alt="One order followed in Jaeger: the request to the orders service takes 6.4 milliseconds, then payments and stock each handle the order at the same time, and orders handles both answers, 93.9 milliseconds in all"></figure>
+            <figure class="shot"><img src="assets/work/orderflow.jpg" width="1120" height="467" loading="lazy" decoding="async" alt="One order followed in Jaeger: the request to the orders service takes 11.1 milliseconds, then payments and stock each handle the order at the same time, and orders handles both answers, 109 milliseconds in all"></figure>
             <ul class="highlights">
               <li>I placed 900 orders while a service was killed every four seconds or so, 73 times in all. None was lost, charged twice or left half done. The same test with the safeguards switched off found 24 of 300 orders charged more than once, which shows that the test can fail.</li>
               <li>A change and its message are saved in one transaction and sent afterwards (an outbox), so orders are taken even while the broker is down. Each service remembers which messages it has handled (an inbox), so a repeated one changes nothing.</li>
