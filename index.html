@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohsin Ali — Software Engineer</title>
-  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 35 fixes merged into open-source libraries.">
+  <meta name="description" content="Software engineer building backend systems and AI apps in C#, Python and TypeScript, tested and measured. 36 fixes merged into open-source libraries.">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://mohsinaliwork686-rgb.github.io/">
   <!-- The card shown when the link is shared. Rebuild the image with: node tools/og-image/build.mjs -->
@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://mohsinaliwork686-rgb.github.io/">
   <meta property="og:site_name" content="Mohsin Ali">
   <meta property="og:title" content="Mohsin Ali, Software Engineer">
-  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 35 fixes merged into open-source libraries, and projects built in public with tests and CI.">
+  <meta property="og:description" content="Backend systems and AI apps, tested and measured. 36 fixes merged into open-source libraries, and projects built in public with tests and CI.">
   <meta property="og:image" content="https://mohsinaliwork686-rgb.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 35 fixes merged into open-source libraries.">
+  <meta property="og:image:alt" content="Mohsin Ali: backend systems and AI apps, tested and measured. 36 fixes merged into open-source libraries.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/device-reference.webp" type="image/webp">
@@ -47,7 +47,7 @@
       <h1>Hi, I'm <span class="name">Mohsin</span></h1>
       <p class="lede">Software engineer. I build backend systems and AI apps, and I measure them before I trust them.</p>
       <ul class="proof" aria-label="In short">
-        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>35 fixes</strong> merged into open-source libraries</button></li>
+        <li><button type="button" data-open="work" data-jump-to="work-contributions"><strong>36 fixes</strong> merged into open-source libraries</button></li>
         <li><button type="button" data-open="work" data-jump-to="work-projects"><strong>21 projects</strong> built in public, with tests and CI</button></li>
         <li><a href="#try"><strong>Try one:</strong> where should an AI refuse?</a></li>
       </ul>
@@ -324,7 +324,7 @@
         <h2 id="work-title">Projects and contributions</h2>
         <button type="button" class="close" data-close>Close</button>
         <nav class="jump" aria-label="Sections">
-          <a href="#work-contributions" data-jump>Contributions <span>35 merged</span></a>
+          <a href="#work-contributions" data-jump>Contributions <span>36 merged</span></a>
           <a href="#work-projects" data-jump>My projects <span>21</span></a>
           <a href="#work-at-work" data-jump>At work <span>3</span></a>
         </nav>
@@ -350,6 +350,19 @@
           <a class="more" href="https://github.com/StackExchange/StackExchange.Redis/pull/3313" target="_blank" rel="noopener">See #3313 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/seredis/StackExchange.Redis/pull/3334" target="_blank" rel="noopener">See #3334 <span aria-hidden="true">&rarr;</span></a>
           <a class="more" href="https://github.com/seredis/StackExchange.Redis/pull/3554" target="_blank" rel="noopener">See #3554 <span aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <a class="project-name" href="https://github.com/DapperLib/Dapper/pull/2330" target="_blank" rel="noopener">Dapper</a>
+          <p>Fixed a bug in Dapper, one of the most used database libraries for .NET: a stored procedure call that passes a table failed when the table came from a dictionary and had no type name, a bug open since 2021. Merged.</p>
+          <details class="details">
+            <summary>Details</summary>
+            <ul class="highlights">
+              <li>The same table worked as a property of an object, so the two ways of passing parameters didn&#x27;t agree. From a dictionary it was sent to SQL Server as a plain value, and SQL Server refused the call. Any table is now sent as a table.</li>
+              <li>The new test runs the case from the issue on both SQL Server drivers, and fails without the fix. The whole test suite also passed on a real SQL Server 2022: 1,304 tests, on .NET 8 and 10.</li>
+            </ul>
+          </details>
+          <span class="tags">C# · .NET · SQL Server · open source</span>
+          <a class="more" href="https://github.com/DapperLib/Dapper/pull/2330" target="_blank" rel="noopener">See #2330 <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li>
           <a class="project-name" href="https://github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245" target="_blank" rel="noopener">Swashbuckle.AspNetCore</a>
